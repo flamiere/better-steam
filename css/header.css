@@ -12,6 +12,20 @@ html .OuterFrame > .TopBar {
     box-shadow: none !important;
 }
 
+/* Browser URL bar (Store / Community): sleek, unified with header, no harsh jump on scroll */
+html .ContentFrame .BrowserWrapper > .URLBar {
+    background: color-mix(in srgb, var(--bs-bg-elevated) 82%, transparent) !important;
+    border-bottom: 1px solid var(--bs-border) !important;
+    box-shadow: none !important;
+    padding-block: 2px !important;
+}
+
+html .ContentFrame .BrowserWrapper > .URLBar .URLBarText {
+    color: var(--bs-fg-subtle) !important;
+    font-family: var(--bs-font-mono) !important;
+    font-size: 11px !important;
+}
+
 /* Custom Gothic Logo + Better Steam wordmark replacing "Steam" menu text & icon */
 html .RootMenuBar .RootMenuButton:first-child {
     display: inline-flex !important;

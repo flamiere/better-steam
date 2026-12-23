@@ -156,26 +156,28 @@ h1, h2,
 }
 
 /* --------------------------------------------------------------------------
-   2. Store Mega-Menu v7
+   2. Store Mega-Menu v7 (full edge-to-edge uniform dark fill, no left seam!)
    -------------------------------------------------------------------------- */
 html body.v6 [data-featuretarget="store-menu-v7"],
-html body.v6 [data-featuretarget="store-menu-v7"] > div,
-html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]),
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"],
-html body.v6 .StoreMenuLoadingPlaceholder > .PlaceholderInner,
 .store_nav_bg,
 #store_nav_area .store_nav_bg,
 .store_header {
-    background: color-mix(in srgb, var(--bs-bg-elevated) 90%, transparent) !important;
-    background-color: color-mix(in srgb, var(--bs-bg-elevated) 90%, transparent) !important;
+    background: rgba(16, 11, 14, 0.94) !important;
+    background-color: rgba(16, 11, 14, 0.94) !important;
     background-image: none !important;
-    border-color: var(--bs-border) !important;
-    box-shadow: none !important;
-}
-
-html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]) {
     border-bottom: 1px solid var(--bs-border) !important;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] > div,
+html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]),
+html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"],
+html body.v6 .StoreMenuLoadingPlaceholder > .PlaceholderInner {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] :is(button[role="button"], a) {
