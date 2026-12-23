@@ -310,6 +310,59 @@ html body.v6 .game_hover_box .hover_tag_row .app_tag,
     border-radius: var(--bs-radius-sm) !important;
 }
 
+/* Workshop Mod Details page (sharedfiles/filedetails) & Comment Threads */
+.workshopItemDetailsHeader,
+.detailBox,
+.workshopItemPreviewArea,
+.game_area_purchase_game_wrapper,
+.commentthread_area,
+.commentthread_entry {
+    background: var(--bs-glass-dense) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+.bb_h1, .bb_h2, .bb_h3,
+.workshopItemTitle,
+.workshopItemDescriptionTitle {
+    font-family: var(--bs-font-display) !important;
+    color: var(--bs-accent-bright) !important;
+    letter-spacing: 0.02em;
+}
+
+.commentthread_header,
+.commentthread_count,
+.commentthread_subscribe_ctn {
+    background: rgba(26, 17, 22, 0.90) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+.commentthread_count,
+.commentthread_subscribe_ctn {
+    border: none !important;
+    background: transparent !important;
+}
+
+.commentthread_comment {
+    background: rgba(16, 11, 14, 0.72) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+    margin-bottom: 8px !important;
+    padding: 8px 10px !important;
+}
+
+.commentthread_textarea {
+    background: rgba(10, 7, 10, 0.75) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
 .community_home_search_box,
 .community_home_search_apps,
 .community_home_search_players,
