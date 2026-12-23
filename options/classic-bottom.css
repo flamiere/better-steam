@@ -1,0 +1,21 @@
+/* Classic frosted-glass bottom bar instead of Dynamic Island */
+#bs-dynamic-island {
+    display: none !important;
+}
+
+html.bs-island-active .OuterFrame > .BottomBarContainer {
+    position: relative !important;
+    height: auto !important;
+    pointer-events: auto !important;
+}
+
+html.bs-island-active .BottomBarContainer > .BottomBar {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    height: 40px !important;
+    overflow: visible !important;
+    background: var(--bs-glass-light) !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border-top: 1px solid var(--bs-border) !important;
+}

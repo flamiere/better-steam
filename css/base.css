@@ -1,0 +1,96 @@
+/* ==========================================================================
+   css/base.css - Bundled fonts, typography, scrollbars, focus & base rules
+   ========================================================================== */
+
+@font-face {
+    font-family: "Grenze Gotisch";
+    src: url("../assets/fonts/GrenzeGotisch-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Unicase";
+    src: url("../assets/fonts/CormorantUnicase-SemiBold.ttf") format("truetype");
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Unicase";
+    src: url("../assets/fonts/CormorantUnicase-Bold.ttf") format("truetype");
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/Inter-Variable.ttf") format("truetype");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: fallback;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    src: url("../assets/fonts/GeistMono-Variable.ttf") format("truetype");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: fallback;
+}
+
+body {
+    font-family: var(--bs-font-ui) !important;
+    color: var(--bs-fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+:where(button, input, textarea, select) {
+    font-family: inherit;
+}
+
+:where(time, progress, meter) {
+    font-variant-numeric: tabular-nums;
+}
+
+::selection {
+    background: var(--bs-accent-glow);
+    color: var(--bs-ink);
+}
+
+:where(:focus-visible) {
+    outline: 2px solid var(--bs-accent-ring);
+    outline-offset: 2px;
+}
+
+/* Sleek glass scrollbars */
+:root::-webkit-scrollbar,
+:root ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background: transparent !important;
+}
+
+:root::-webkit-scrollbar-track,
+:root ::-webkit-scrollbar-track,
+:root::-webkit-scrollbar-corner,
+:root ::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+
+:root::-webkit-scrollbar-thumb,
+:root ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 224, 236, 0.16) !important;
+    border-radius: 999px !important;
+    border: 2px solid transparent !important;
+    background-clip: padding-box !important;
+}
+
+:root::-webkit-scrollbar-thumb:hover,
+:root ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--bs-accent-ring) !important;
+}

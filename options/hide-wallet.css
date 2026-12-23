@@ -1,0 +1,4 @@
+/* Hide wallet balance in top bar */
+html .TitleBarControls .AccountMenu .WalletBalance {
+    display: none !important;
+}

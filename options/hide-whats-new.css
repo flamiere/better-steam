@@ -1,0 +1,5 @@
+/* Hide What's New shelf */
+html div.UpdatesContainer,
+html .txLryFC2Jig- {
+    display: none !important;
+}

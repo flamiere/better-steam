@@ -1,0 +1,317 @@
+/* ==========================================================================
+   css/library.css - Frosted sidebar, What's New, Gothic shelf headings,
+   and asymmetric dual-spark cover borders on hover
+   ========================================================================== */
+
+/* Registered custom properties for silky GPU dual-spark rotation */
+@property --bs-spark-a {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@property --bs-spark-b {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 145deg;
+}
+
+@keyframes bs-spark-orbit-a {
+    from { --bs-spark-a: 0deg; }
+    to { --bs-spark-a: 360deg; }
+}
+
+@keyframes bs-spark-orbit-b {
+    from { --bs-spark-b: 145deg; }
+    to { --bs-spark-b: 505deg; }
+}
+
+/* --------------------------------------------------------------------------
+   Left Sidebar (Game List)
+   -------------------------------------------------------------------------- */
+html .Library > .Container > div:not(.MainPanel) > .Container,
+html .jsz9DAW75D8- {
+    background: var(--bs-glass-panel) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border-right: 1px solid var(--bs-border) !important;
+    box-shadow: var(--bs-highlight-top) !important;
+}
+
+/* "Library" Home button */
+html .GameListHomeAndSearch .HomeBox .Bar {
+    border-radius: var(--bs-radius-md) !important;
+    background: linear-gradient(135deg, var(--bs-accent-soft), rgba(255, 224, 236, 0.03)) !important;
+    box-shadow: inset 0 0 0 1px var(--bs-accent-border), var(--bs-highlight-top) !important;
+    transition: background-color var(--bs-dur-fast) ease, box-shadow var(--bs-dur-base) ease;
+}
+
+html .GameListHomeAndSearch .HomeBox .Bar:hover,
+html .GameListHomeAndSearch .HomeBox .Bar.Selected {
+    background: linear-gradient(135deg, rgb(from var(--bs-accent) r g b / 0.24), rgba(255, 224, 236, 0.05)) !important;
+    box-shadow: inset 0 0 0 1px var(--bs-accent-ring), 0 0 18px var(--bs-accent-glow) !important;
+}
+
+html .GameListHomeAndSearch .HomeBox .Bar .Label {
+    font-family: var(--bs-font-display) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em;
+    color: var(--bs-accent-bright) !important;
+}
+
+html .CollectionsButton .Bar.CollectionButton {
+    border-radius: var(--bs-radius-md) !important;
+    background: rgba(255, 224, 236, 0.04) !important;
+}
+
+html .CollectionsButton .Bar.CollectionButton:hover {
+    background: rgba(255, 224, 236, 0.10) !important;
+}
+
+/* Search bar */
+html .Container > .SearchInput input.DialogTextInputBase {
+    border-radius: var(--bs-radius-md) !important;
+    background-color: rgba(12, 8, 11, 0.45) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    color: var(--bs-fg) !important;
+    transition: border-color var(--bs-dur-fast) ease, box-shadow var(--bs-dur-fast) ease;
+}
+
+html .Container > .SearchInput input.DialogTextInputBase:focus {
+    border-color: var(--bs-accent) !important;
+    box-shadow: 0 0 0 3px var(--bs-accent-soft) !important;
+}
+
+/* Category headers in left game list */
+html .ReactVirtualized__List .Container.CollapseIconParent:has(> .SectionHeaderContent) {
+    box-sizing: border-box;
+    width: auto;
+    margin-inline: 6px;
+    border-radius: var(--bs-radius-sm) !important;
+    background: rgba(20, 14, 18, 0.50) !important;
+    box-shadow: inset 0 0 0 1px var(--bs-border) !important;
+    color: var(--bs-fg) !important;
+}
+
+html .ReactVirtualized__List .CollapseIconParent > .SectionHeaderContent .SectionCount {
+    font-family: var(--bs-font-mono);
+    color: var(--bs-fg-subtle);
+}
+
+/* Game list rows */
+html .ReactVirtualized__List .Container:has(> .GameListEntryContainer) {
+    position: relative;
+    margin-inline: 6px;
+    padding-inline-start: 6px;
+    border-radius: var(--bs-radius-sm);
+    color: var(--bs-fg-muted);
+    transition: background-color var(--bs-dur-fast) ease, color var(--bs-dur-fast) ease;
+}
+
+html .ReactVirtualized__List .Container.Installed:has(> .GameListEntryContainer) {
+    color: var(--bs-fg);
+}
+
+html .ReactVirtualized__List .Container:has(> .GameListEntryContainer):hover {
+    background-color: rgba(255, 224, 236, 0.08);
+    color: var(--bs-ink);
+}
+
+html .ReactVirtualized__List .Container.Selected:has(> .GameListEntryContainer),
+html .ReactVirtualized__List .Container.Selected:has(> .GameListEntryContainer):hover {
+    background-color: var(--bs-accent-soft) !important;
+    color: var(--bs-ink) !important;
+    box-shadow: none !important;
+}
+
+html .ReactVirtualized__List .Container.Selected:has(> .GameListEntryContainer)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--bs-accent);
+    box-shadow: 0 0 10px var(--bs-accent-glow);
+}
+
+html .ReactVirtualized__List .Container.Running:has(> .GameListEntryContainer) {
+    color: var(--bs-ok) !important;
+}
+
+html .ReactVirtualized__List .GameListEntryContainer .GameIcon {
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   What's New Shelf (Frosted Glass)
+   -------------------------------------------------------------------------- */
+html div.UpdatesContainer,
+html .txLryFC2Jig- {
+    overflow: hidden;
+    margin: 12px 14px 10px !important;
+    border-radius: var(--bs-radius-xl) !important;
+    background: var(--bs-glass-panel) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border: 1px solid var(--bs-border) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html .UpdatesContainer .PageableContainer .HeaderPageControls .Name {
+    font-family: var(--bs-font-display) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+    color: var(--bs-ink) !important;
+}
+
+html .EventRowCarousel .PartnerEventRowCapsule .PartnerEventRowCapsule_MainImageContainer {
+    border-radius: var(--bs-radius-md) !important;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+html .EventRowCarousel .PartnerEventRowCapsule .GameIconAndName {
+    border-radius: var(--bs-radius-pill);
+    background-color: rgba(20, 14, 18, 0.55);
+    border: 1px solid var(--bs-border);
+}
+
+/* --------------------------------------------------------------------------
+   Shelves & Gothic Headings ("Все игры", "Семейная группа Steam")
+   -------------------------------------------------------------------------- */
+html .ShowcaseHeader .CollectionDropDown button._DialogInputContainer {
+    background: transparent !important;
+    border-color: transparent !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-ink) !important;
+    font-family: var(--bs-font-display) !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+html .ShowcaseHeader .CollectionDropDown button._DialogInputContainer:hover {
+    background: rgba(255, 224, 236, 0.07) !important;
+}
+
+html .ShowcaseHeader .Rule,
+html .AddShowcaseRow .Rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--bs-accent-border), var(--bs-border), transparent);
+}
+
+html .ShowcaseHeader .SortingDropDown button.DialogDropDown {
+    border-radius: var(--bs-radius-md);
+    background: rgba(20, 14, 18, 0.55) !important;
+    border: 1px solid var(--bs-border) !important;
+}
+
+html .Draggable .LibraryItemBoxSubscript {
+    border-radius: var(--bs-radius-pill) !important;
+    background: rgba(14, 10, 13, 0.78) !important;
+    border: 1px solid var(--bs-border) !important;
+    color: var(--bs-fg-muted) !important;
+    font-family: var(--bs-font-mono) !important;
+    font-size: 11px !important;
+}
+
+/* Room at bottom for the Dynamic Island */
+html .AppDetailsMain > .Container > .Body,
+html .MainPanel .LibraryHome {
+    padding-bottom: 76px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Game Covers - Asymmetric Dual-Spark Border on Hover
+   -------------------------------------------------------------------------- */
+html .LibraryItemBox .LibraryItemBoxShine {
+    display: none !important;
+}
+
+html .Draggable .LibraryItemBox {
+    position: relative !important;
+    border-radius: var(--bs-radius-lg) !important;
+    border-color: transparent !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.52), 0 0 0 1px var(--bs-border) !important;
+    transition: transform 260ms var(--bs-ease), box-shadow 260ms var(--bs-ease) !important;
+}
+
+html .Draggable .LibraryItemBox img {
+    border-radius: var(--bs-radius-lg);
+}
+
+/* Dual asymmetric racing sparks masked strictly to the 2px outer border */
+html .Draggable.HoversEnabled .LibraryItemBox::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: 6;
+    border-radius: calc(var(--bs-radius-lg) + 2px);
+    padding: 2px;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        conic-gradient(
+            from var(--bs-spark-a) at 50% 50%,
+            transparent 0deg,
+            transparent 295deg,
+            var(--bs-accent) 330deg,
+            var(--bs-ink) 352deg,
+            transparent 360deg
+        ),
+        conic-gradient(
+            from var(--bs-spark-b) at 50% 50%,
+            transparent 0deg,
+            transparent 312deg,
+            var(--bs-accent-alt) 340deg,
+            var(--bs-accent-bright) 355deg,
+            transparent 360deg
+        );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    filter: drop-shadow(0 0 7px var(--bs-accent-glow));
+    transition: opacity 220ms ease;
+}
+
+html .Draggable.HoversEnabled .LibraryItemBox:hover {
+    transform: translateY(-5px) scale(1.02) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 24px var(--bs-accent-glow) !important;
+}
+
+html .Draggable.HoversEnabled .LibraryItemBox:hover::before {
+    opacity: 1;
+    animation:
+        bs-spark-orbit-a 2.35s linear infinite,
+        bs-spark-orbit-b 3.65s linear infinite reverse;
+}
+
+/* Collections grid */
+html .CSSGrid.Grid .Collection {
+    border-radius: var(--bs-radius-lg) !important;
+    background: var(--bs-glass-dense) !important;
+    border: 1px solid var(--bs-border) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+    transition: transform 240ms var(--bs-ease), box-shadow 240ms var(--bs-ease), border-color 200ms ease;
+}
+
+html .CSSGrid.Grid .Collection:hover {
+    transform: translateY(-4px);
+    border-color: var(--bs-accent-border) !important;
+    box-shadow: var(--bs-shadow-float), var(--bs-shadow-accent) !important;
+}
+
+html .CSSGrid .Collection .CollectionLabel {
+    font-family: var(--bs-font-display) !important;
+    font-size: 17px !important;
+    color: var(--bs-ink) !important;
+}

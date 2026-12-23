@@ -1,0 +1,92 @@
+/* ==========================================================================
+   css/background.css - Frosted-glass 16:9 wallpaper across ALL Steam windows
+   + clearing every solid Steam blue-grey gradient (Dec 2026 live hashes)
+   ========================================================================== */
+
+html {
+    background-color: var(--bs-bg-base) !important;
+    background-image: none !important;
+}
+
+body {
+    background: transparent !important;
+}
+
+/* Frosted-glass wallpaper layer (active in Main window, Settings, Friends, Modals) */
+html::before {
+    content: "";
+    position: fixed;
+    inset: -28px;
+    z-index: -2;
+    pointer-events: none;
+    background-image: var(--bs-bg-url);
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(var(--bs-bg-blur)) saturate(1.08) brightness(var(--bs-bg-brightness)) contrast(1.03);
+    transform: translateZ(0);
+    transition: background-image 0.35s ease, filter 0.2s ease;
+}
+
+/* Frosted-glass mist, icy sheen, micro-grain & subtle adaptive tint */
+html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(90% 55% at 50% 0%, rgb(from var(--bs-accent) r g b / 0.10), transparent 65%),
+        linear-gradient(
+            160deg,
+            rgba(255, 232, 242, 0.07) 0%,
+            rgba(255, 214, 232, 0.02) 40%,
+            rgba(12, 8, 11, 0.16) 100%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.038'/%3E%3C/svg%3E"),
+        linear-gradient(
+            180deg,
+            rgba(12, 8, 11, 0.28) 0%,
+            rgba(10, 7, 10, 0.38) 55%,
+            rgba(7, 5, 7, 0.56) 100%
+        );
+    background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+    background-size: auto, auto, 160px 160px, auto;
+}
+
+/* Never paint wallpaper over in-game overlay popups */
+html.ModalDialogPopup:has(> body.OverlayPopupBody) {
+    background: transparent !important;
+}
+html.ModalDialogPopup:has(> body.OverlayPopupBody)::before,
+html.ModalDialogPopup:has(> body.OverlayPopupBody)::after {
+    content: none !important;
+}
+
+/* Clear Steam's default solid blue-grey containers (readable + Dec 2026 hashes) */
+html .Wrapper.ForceOpaqueBackground,
+html .OuterFrame,
+html .ContentFrame,
+html .MainPanel,
+html .MainPanel .AppDetailsTransitionGroup,
+html .MainPanel .LibraryHome,
+html .MainPanel .AppDetailsMain,
+html .MainPanel .AppDetailsMain > .Container,
+html .MainPanel .ScrollContainer,
+html .AppDetailsMain > .Container > .Body.ScrollContainer,
+html .AppDetailsOverviewPanel .Backdrop .BackdropGlass,
+html .LocalContentContainer.Library > .URLBarReplacement,
+html .LeftListSizableContainer .GameListHomeAndSearch,
+html ._5vCM-W9orgY-,
+html ._4jbG0oe2QO4-,
+html .-Jz-lDb1AVM-,
+html .shMQ9aPAAXY-,
+html .xJCu416q0eo-.shMQ9aPAAXY-,
+html .HlxcAb-IEBU- ._1vRnipgcEJM-,
+html .d6lC1DgobB8-,
+html .AG1LMhd36Ls- ._2qaCGzBcyVI- {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}

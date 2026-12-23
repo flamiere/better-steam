@@ -1,0 +1,551 @@
+/* ==========================================================================
+   webkit.css - Steam Store, Community & Profile WebKit pages
+   Full cohesive Rose Ash + Gothic styling with Steam v7 design-system remap
+   ========================================================================== */
+
+@import url("./root-colors.css");
+@import url("./css/tokens.css");
+@import url("./css/base.css");
+
+/* --------------------------------------------------------------------------
+   1. Remap Steam Store v7 React Design System CSS Variables
+      Automatically themes ALL React promo boxes ("Скидка 90% и более"),
+      gift cards, hover cards, tags, popovers & seasonal sale blocks!
+   -------------------------------------------------------------------------- */
+html:root {
+    --font-family: var(--bs-font-ui);
+    --color-text-light-title: var(--bs-ink);
+    --color-text-light-subtitle: var(--bs-fg);
+    --color-text-light-body: var(--bs-fg-muted);
+    --color-text-light-description: var(--bs-fg-muted);
+    --color-text-light-note: var(--bs-fg-subtle);
+
+    --color-greyneutral-1: #070507;
+    --color-greyneutral-2: #0C080B;
+    --color-greyneutral-3: #140E12;
+    --color-greyneutral-4: #1D151A;
+    --color-greyneutral-5: #261C22;
+    --color-greyneutral-6: #30242B;
+    --color-greyneutral-7: #3B2D35;
+    --color-greyneutral-8: #4A3943;
+    --color-greyneutral-9: #5C4954;
+    --color-greyneutral-10: var(--bs-fg-subtle);
+    --color-greyneutral-11: var(--bs-fg-muted);
+    --color-greyneutral-12: var(--bs-ink);
+
+    --color-blue-1: #180E14;
+    --color-blue-2: #20121B;
+    --color-blue-3: #2A1622;
+    --color-blue-4: #381C2D;
+    --color-blue-5: #4A243A;
+    --color-blue-6: #622E4C;
+    --color-blue-7: #853E66;
+    --color-blue-8: var(--bs-accent);
+    --color-blue-9: var(--bs-accent);
+    --color-blue-10: var(--bs-accent-bright);
+    --color-blue-11: var(--bs-accent-bright);
+    --color-blue-12: var(--bs-ink);
+
+    --color-storegreen-1: #0D1E14;
+    --color-storegreen-2: #12291B;
+    --color-storegreen-3: #183824;
+    --color-storegreen-4: #224D32;
+    --color-storegreen-5: #2E6844;
+    --color-storegreen-6: #428B5E;
+    --color-storegreen-7: var(--bs-ok);
+    --color-storegreen-8: var(--bs-ok);
+    --color-storegreen-9: var(--bs-ok);
+    --color-storegreen-10: var(--bs-ok);
+    --color-storegreen-11: var(--bs-ok);
+    --color-storegreen-12: var(--bs-ink);
+
+    --Neutrals-white: var(--bs-ink);
+    --Neutrals-lightestGrey: var(--bs-fg-muted);
+    --Neutrals-lighterGrey: var(--bs-fg-subtle);
+    --Colors-blue: var(--bs-accent-bright);
+    --Blue-gredient: var(--bs-accent);
+    --Text-Main: var(--bs-on-accent);
+    --Blues-darkestGrey: var(--bs-fg);
+
+    --popover-background: rgba(20, 14, 18, 0.96);
+    --popover-shadow: 0 14px 38px rgba(0, 0, 0, 0.68), 0 0 0 1px var(--bs-border-hover);
+
+    --light-ctn-bg: rgba(22, 15, 19, 0.86);
+    --dark-ctn-bg: rgba(14, 10, 13, 0.88);
+    --price-dark-bg: rgba(12, 8, 11, 0.82);
+    --gpStoreDarkGrey: #181115;
+    --gpStoreDarkerGrey: #120C10;
+    --gpStoreDarkestGrey: #0A0709;
+    --gpStoreLightGrey: #261C22;
+    --gpStoreBlue: var(--bs-accent);
+    --gpStoreLightBlue: var(--bs-accent-bright);
+    --footer-bg-color: rgba(14, 10, 13, 0.90);
+}
+
+/* Seasonal sale & Store v6/v7 body-level variable overrides (beats .seasonal_sale blue!) */
+:root body.v6,
+:root body.v6.seasonal_sale,
+:root body.v7,
+:root body.v7.seasonal_sale {
+    --light-fg: var(--bs-ink) !important;
+    --midlight-fg: var(--bs-fg-muted) !important;
+    --dimlight-fg: var(--bs-fg-subtle) !important;
+    --bright-fg: var(--bs-ink) !important;
+
+    --page-background: #0A0709 !important;
+    --light-ctn-bg: rgba(24, 16, 21, 0.88) !important;
+    --light-ctn-bg-hover: rgba(34, 22, 29, 0.92) !important;
+    --light-ctn-bg-gradient: linear-gradient(180deg, rgba(28, 18, 24, 0.92), rgba(16, 11, 14, 0.95)) !important;
+    --light-ctn-bg-gradient-top-color: var(--bs-border-hover) !important;
+    --mid-ctn-bg: rgba(30, 20, 26, 0.90) !important;
+    --dark-ctn-bg: rgba(18, 12, 16, 0.90) !important;
+    --dark-ctn-bg-gradient: linear-gradient(180deg, rgba(22, 14, 19, 0.92), rgba(12, 8, 11, 0.96)) !important;
+    --price-dark-bg: rgba(12, 8, 11, 0.86) !important;
+
+    --blue-gradient-bg-bold: linear-gradient(135deg, rgba(46, 22, 36, 0.94), rgba(20, 13, 17, 0.96)) !important;
+    --blue-gradient-bg-muted: linear-gradient(180deg, rgba(26, 17, 22, 0.94), rgba(16, 11, 14, 0.96)) !important;
+    --blue-gradient-bg-muted-opaque: linear-gradient(180deg, #1B1217, #110B0E) !important;
+
+    --multi-color-bg-gradient-1: linear-gradient(135deg, rgba(42, 22, 34, 0.92), rgba(18, 12, 16, 0.96)) !important;
+    --multi-color-bg-gradient-2: linear-gradient(135deg, rgba(38, 20, 32, 0.92), rgba(18, 12, 16, 0.96)) !important;
+    --multi-color-bg-gradient-3: linear-gradient(135deg, rgba(42, 22, 34, 0.92), rgba(18, 12, 16, 0.96)) !important;
+    --multi-color-bg-gradient-4: linear-gradient(135deg, rgba(28, 18, 24, 0.92), rgba(14, 10, 13, 0.96)) !important;
+    --multi-color-bg-gradient-5: linear-gradient(135deg, rgba(42, 22, 34, 0.92), rgba(18, 12, 16, 0.96)) !important;
+    --multi-color-bg-gradient-6: linear-gradient(135deg, rgba(42, 22, 34, 0.92), rgba(18, 12, 16, 0.96)) !important;
+
+    --green: var(--bs-ok) !important;
+    --green-mid: var(--bs-ok) !important;
+    --blue: var(--bs-accent) !important;
+    --blue-translucent: var(--bs-accent-soft) !important;
+    --blue-translucent-light: var(--bs-accent-border) !important;
+    --bright-teal: var(--bs-accent-bright) !important;
+}
+
+/* Dark Rose-Graphite canvas for Store, Community & Profile */
+html,
+body,
+body.v6,
+body.v6.game_bg,
+body.v6.infinite_scrolling,
+body.flat_page,
+body.responsive_page,
+.responsive_page_frame,
+.responsive_page_content,
+.page_content_ctn,
+#BG_bottom,
+.apphub_background {
+    background-color: var(--bs-bg-base) !important;
+    background-image:
+        radial-gradient(90% 50% at 50% 0%, rgb(from var(--bs-accent) r g b / 0.14), transparent 65%),
+        linear-gradient(180deg, #100A0E 0%, #0A0709 60%, #070507 100%) !important;
+    background-attachment: fixed !important;
+    color: var(--bs-fg) !important;
+    font-family: var(--bs-font-ui) !important;
+}
+
+/* Gothic Display headings across Store & Community */
+h1, h2,
+.apphub_AppName,
+.page_header_ctn .apphub_AppName,
+.home_page_content h2,
+.community_home_title,
+.profile_header_centered_persona .actual_persona_name {
+    font-family: var(--bs-font-display) !important;
+    color: var(--bs-ink) !important;
+    letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   2. Store Mega-Menu v7
+   -------------------------------------------------------------------------- */
+html body.v6 [data-featuretarget="store-menu-v7"],
+html body.v6 [data-featuretarget="store-menu-v7"] > div,
+html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]),
+html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"],
+html body.v6 .StoreMenuLoadingPlaceholder > .PlaceholderInner,
+.store_nav_bg,
+#store_nav_area .store_nav_bg,
+.store_header {
+    background: color-mix(in srgb, var(--bs-bg-elevated) 90%, transparent) !important;
+    background-color: color-mix(in srgb, var(--bs-bg-elevated) 90%, transparent) !important;
+    background-image: none !important;
+    border-color: var(--bs-border) !important;
+    box-shadow: none !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]) {
+    border-bottom: 1px solid var(--bs-border) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] :is(button[role="button"], a) {
+    color: var(--bs-fg-muted) !important;
+    border-radius: var(--bs-radius-sm) !important;
+    transition: color 140ms ease, background-color 140ms ease;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] :is(button[role="button"], a):hover,
+html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] {
+    color: var(--bs-ink) !important;
+    background-color: var(--bs-accent-tint) !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] {
+    background: rgba(10, 7, 10, 0.72) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    overflow: hidden;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"]:focus-within {
+    border-color: var(--bs-accent) !important;
+    box-shadow: 0 0 0 2px var(--bs-accent-soft) !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] input {
+    background: transparent !important;
+    color: var(--bs-fg) !important;
+}
+
+html body.v6 [data-featuretarget="store-menu-v7"] button[type="submit"],
+html body.v6 [data-featuretarget="store-menu-v7"] a[aria-label*="Search"],
+#store_search_link {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    border-radius: var(--bs-radius-sm) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Store Home Promo Blocks ("Скидка 90% и более", Gift Cards) & Hover Cards
+   -------------------------------------------------------------------------- */
+.home_page_content .home_ctn,
+.home_specials_ctn,
+.deep_discounts_ctn,
+.sale_section,
+.takeunder_ctn,
+.home_discounts_ctn,
+.home_cluster_ctn,
+.giftcard_ctn,
+.home_page_body_ctn .carousel_container {
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+/* Classic + React Store Hover Popup Cards */
+html body.v6 .game_hover_box.hover_box,
+html body.v6 .hover_box,
+html body.v6 .hover_body,
+html body.v6 .store_hover_box {
+    background: rgba(20, 14, 18, 0.96) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.72), 0 0 22px var(--bs-accent-glow) !important;
+    color: var(--bs-fg) !important;
+}
+
+html body.v6 .game_hover_box h4.hover_title {
+    font-family: var(--bs-font-display) !important;
+    color: var(--bs-ink) !important;
+}
+
+html body.v6 .game_hover_box .hover_body .hover_review_summary,
+.game_review_summary.positive {
+    color: var(--bs-accent-bright) !important;
+}
+
+html body.v6 .game_hover_box .hover_tag_row .app_tag,
+.hover_tag_row .app_tag {
+    background: var(--bs-accent-tint) !important;
+    color: var(--bs-accent-bright) !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    border-radius: var(--bs-radius-sm) !important;
+}
+
+/* "In Wishlist" / "In Library" badges on Store covers */
+.ds_flag,
+.ds_flag.ds_wishlist_flag,
+.ds_flag.ds_owned_flag,
+.CapsuleDecorators > span {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    font-weight: 700 !important;
+    border-radius: 4px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Community Home & Steam Workshop (steamcommunity.com)
+   -------------------------------------------------------------------------- */
+.community_home_header,
+.community_home_header_bg,
+.apphub_HomeHeaderContent,
+#apphub_HomeHeader,
+.community_home_tabs_bg,
+.workshop_home_header,
+.workshop_home_content {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* Steam Workshop panels, browse box, sort sidebar & news */
+.workshop_browse_items,
+.browse_box,
+.workshop_side_bar,
+.workshop_news_ctn,
+.your_workshop_files_ctn,
+.workshop_home_content .browse_header,
+.workshop_home_content .workshop_item_link {
+    background: var(--bs-glass-dense) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+.workshop_side_bar a.active,
+.workshop_sort_by .active {
+    background: var(--bs-accent-soft) !important;
+    color: var(--bs-ink) !important;
+    border-radius: var(--bs-radius-sm) !important;
+}
+
+.community_home_search_box,
+.community_home_search_apps,
+.community_home_search_players,
+.community_home_shortcut_content,
+.apphub_Card {
+    background: var(--bs-glass-dense) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+.community_home_search_box input,
+.community_home_search_apps input,
+.community_home_search_players input {
+    background: rgba(10, 7, 10, 0.72) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+.apphub_sectionTabs {
+    border-bottom: 1px solid var(--bs-border) !important;
+}
+
+.apphub_sectionTab {
+    color: var(--bs-fg-muted) !important;
+    background: transparent !important;
+}
+
+.apphub_sectionTab.active,
+.apphub_sectionTab.active > span {
+    color: var(--bs-ink) !important;
+    background: var(--bs-accent-soft) !important;
+    border-radius: var(--bs-radius-sm) var(--bs-radius-sm) 0 0 !important;
+    border-bottom: 2px solid var(--bs-accent) !important;
+}
+
+.btn_darkblue_white_innerfade,
+.btn_darkblue_white_innerfade > span {
+    background: var(--bs-accent-soft) !important;
+    color: var(--bs-ink) !important;
+    border-radius: var(--bs-radius-sm) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Profile Page - Aligned 976px Header Card, Recent Game Cards & Bars
+   -------------------------------------------------------------------------- */
+html .profile_page .profile_header_bg {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html .profile_page .profile_header_bg_texture {
+    max-width: 976px !important;
+    margin: 0 auto 12px !important;
+    background:
+        radial-gradient(80% 100% at 20% 0%, rgb(from var(--bs-accent) r g b / 0.14), transparent 65%),
+        linear-gradient(180deg, rgba(24, 16, 21, 0.90), rgba(16, 11, 14, 0.92)) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-xl) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html .profile_page .favorite_badge,
+html .profile_page .profile_header_actions .btn_profile_action,
+html .profile_page .profile_header_actions .btn_profile_action > span {
+    background: rgba(28, 19, 25, 0.85) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+html .profile_page .profile_header_actions .btn_profile_action:hover,
+html .profile_page .profile_header_actions .btn_profile_action:hover > span {
+    background: var(--bs-accent-soft) !important;
+    border-color: var(--bs-accent-border) !important;
+    color: var(--bs-ink) !important;
+}
+
+/* Recent Games cards ("Недавняя активность") */
+html .profile_page .recent_game,
+html .profile_page .recent_game_content {
+    background: rgba(22, 14, 19, 0.86) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html .profile_page .recent_game_content {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+html .profile_page .recent_game .game_info_stats,
+html .profile_page .recent_game .game_info_stats_publishedfilecounts,
+html .profile_page .recent_game .game_info_badge_border {
+    background: rgba(14, 9, 12, 0.72) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+/* Achievement progress bars in Profile (replaces Steam's blue fill!) */
+html .profile_page .recent_game .achievement_progress_bar_ctn,
+html .profile_page .achievement_progress_bar_ctn,
+.progress_bar_background {
+    background: rgba(255, 224, 236, 0.10) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+}
+
+html .profile_page .recent_game .achievement_progress_bar_ctn .progress_bar,
+html .profile_page .recent_game .achievement_progress_bar,
+html .profile_page .achievement_progress_bar_ctn .progress_bar,
+html .profile_page .achievement_progress_bar_ctn > div,
+.progress_bar_background .progress_bar {
+    background: linear-gradient(90deg, var(--bs-accent), var(--bs-accent-alt)) !important;
+    background-color: var(--bs-accent) !important;
+    box-shadow: 0 0 10px var(--bs-accent-glow) !important;
+    border-radius: 999px !important;
+}
+
+.profile_in_game_header {
+    color: var(--bs-ok) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Shared Store & Community cards, buttons, links, tags & footer
+   -------------------------------------------------------------------------- */
+.game_area_purchase_game,
+.block_content,
+.game_page_autocollapse_ctn,
+.user_reviews_filter_options,
+.review_box,
+.queue_overflow_ctn,
+.glance_ctn,
+.rightcol .block,
+.profile_customization,
+.profile_content,
+.profile_rightcol,
+.workshopItem,
+.market_listing_row,
+.cart_item,
+.wishlist_row,
+.search_result_row {
+    background: var(--bs-glass-dense) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+.search_result_row:hover,
+.wishlist_row:hover {
+    border-color: var(--bs-accent-border) !important;
+    background: rgba(28, 19, 25, 0.85) !important;
+}
+
+.btn_green_steamui,
+.btn_green_steamui > span,
+.btn_blue_steamui,
+.btn_blue_steamui > span {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    border-radius: var(--bs-radius-md) !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+
+.btnv6_blue_hoverfade,
+.btnv6_blue_hoverfade > span,
+.btn_grey_steamui,
+.btn_grey_steamui > span,
+.btnv6_lightblue_blue,
+.btnv6_lightblue_blue > span {
+    background: rgba(255, 224, 236, 0.08) !important;
+    color: var(--bs-fg) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+.btnv6_blue_hoverfade:hover,
+.btnv6_blue_hoverfade:hover > span,
+.btnv6_lightblue_blue:hover,
+.btnv6_lightblue_blue:hover > span {
+    background: var(--bs-accent-soft) !important;
+    color: var(--bs-ink) !important;
+}
+
+a {
+    color: var(--bs-accent-bright);
+}
+
+a:hover {
+    color: var(--bs-ink);
+}
+
+.app_tag,
+.popular_tags .app_tag {
+    border-radius: var(--bs-radius-pill) !important;
+    background: var(--bs-accent-tint) !important;
+    color: var(--bs-accent-bright) !important;
+    border: 1px solid var(--bs-accent-border) !important;
+}
+
+.app_tag:hover {
+    background: var(--bs-accent-soft) !important;
+    color: var(--bs-ink) !important;
+}
+
+.discount_pct,
+.search_discount_block .discount_pct {
+    background: var(--bs-ok) !important;
+    color: #0D1F14 !important;
+    border-radius: var(--bs-radius-sm) !important;
+    font-family: var(--bs-font-mono) !important;
+    font-weight: 700 !important;
+}
+
+/* Footer cleanup */
+#footer,
+#footer_spacer,
+.footer_content {
+    background: transparent !important;
+    border-top-color: var(--bs-border) !important;
+    color: var(--bs-fg-subtle) !important;
+}
+
+#footer a,
+.footer_content a {
+    color: var(--bs-fg-muted) !important;
+}
+
+#footer a:hover,
+.footer_content a:hover {
+    color: var(--bs-accent-bright) !important;
+}

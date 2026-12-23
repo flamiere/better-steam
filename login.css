@@ -1,0 +1,23 @@
+/* ==========================================================================
+   login.css - Sign-In & Startup Window (frosted 16:9 + Gothic branding)
+   ========================================================================== */
+
+@import url("./root-colors.css");
+@import url("./css/tokens.css");
+@import url("./css/base.css");
+@import url("./css/background.css");
+
+html .LoginContainer,
+html .LoginDialog {
+    background: transparent !important;
+}
+
+html .LoginForm {
+    border-radius: var(--bs-radius-xl) !important;
+    background: var(--bs-glass-dense) !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur-heavy);
+    backdrop-filter: var(--bs-glass-blur-heavy);
+    border: 1px solid var(--bs-accent-border) !important;
+    box-shadow: var(--bs-shadow-float), var(--bs-shadow-accent) !important;
+    padding: 24px !important;
+}

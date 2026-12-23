@@ -1,0 +1,252 @@
+/* ==========================================================================
+   css/game-page.css - High-contrast dense cards (7.1) + sleek glass Play
+   button with glowing accent rim (7.2)
+   ========================================================================== */
+
+/* Hero banner rounded frame */
+html .AppDetailsMain .Header.HeaderLoaded {
+    width: auto;
+    margin: 10px 10px 0;
+}
+
+html .TopCapsule .HeaderBackgroundImage {
+    top: 10px;
+    left: 10px;
+}
+
+html .TopCapsule .HeaderBackgroundImage > :is(.ImgContainer, img.ImgBlur:not(.ImgBlurBackdrop)) {
+    max-height: 100%;
+    border-radius: var(--bs-radius-xl) var(--bs-radius-xl) 0 0;
+    overflow: hidden;
+}
+
+html .TopCapsule .HeaderBackgroundImage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 35%, rgba(12, 8, 11, 0.92) 100%);
+    pointer-events: none;
+}
+
+/* Play bar (dense frosted glass) */
+html .AppDetailsOverviewPanel .Container.InPage {
+    width: auto;
+    margin-inline: 10px;
+}
+
+html .PlayBar.Glassy {
+    background: var(--bs-glass-dense) !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border: 1px solid var(--bs-accent-border) !important;
+    border-top-color: var(--bs-border) !important;
+    border-radius: 0 0 var(--bs-radius-xl) var(--bs-radius-xl) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html .PlayBar .PlayButtonContainer {
+    background: transparent !important;
+}
+
+/* 7.2 Glass Play button with glowing adaptive accent rim */
+html .PlayBar .PlayButtonContainer .PlayButton.ButtonChild,
+html .PlayBar .PlayButtonContainer .StreamingSelector.ButtonChild {
+    border-radius: var(--bs-radius-md) !important;
+    background: linear-gradient(135deg, rgb(from var(--bs-accent) r g b / 0.28), rgba(20, 14, 18, 0.72)) !important;
+    color: var(--bs-ink) !important;
+    border: 1px solid var(--bs-accent-ring) !important;
+    box-shadow:
+        0 4px 18px var(--bs-accent-glow),
+        inset 0 1px 0 rgba(255, 242, 247, 0.25) !important;
+    transition: transform var(--bs-dur-fast) var(--bs-ease), box-shadow var(--bs-dur-base) ease, background-color var(--bs-dur-fast) ease !important;
+}
+
+html .PlayBar .PlayButtonContainer .PlayButton.ButtonChild:hover,
+html .PlayBar .PlayButtonContainer .StreamingSelector.ButtonChild:hover {
+    background: linear-gradient(135deg, rgb(from var(--bs-accent) r g b / 0.45), rgba(28, 18, 24, 0.78)) !important;
+    box-shadow:
+        0 6px 26px var(--bs-accent-glow),
+        0 0 0 1px var(--bs-accent-bright),
+        inset 0 1px 0 rgba(255, 242, 247, 0.35) !important;
+    transform: translateY(-1px);
+}
+
+html .PlayBar .PlayButtonContainer .PlayButton.ButtonChild svg,
+html .PlayBar .PlayButtonContainer .StreamingSelector.ButtonChild svg {
+    fill: var(--bs-ink) !important;
+}
+
+html .PlayButtonContainer.ShowingStreaming .PlayButton.ButtonChild {
+    border-radius: var(--bs-radius-md) 0 0 var(--bs-radius-md) !important;
+}
+
+html .PlayBar .PlayButtonContainer .StreamingSelector.ButtonChild {
+    border-radius: 0 var(--bs-radius-md) var(--bs-radius-md) 0 !important;
+    border-left-color: var(--bs-border-hover) !important;
+}
+
+/* Right playbar icon buttons (gear, star, info) */
+html .AppButtonsContainer .MenuButton {
+    border-radius: var(--bs-radius-md) !important;
+    background: rgba(255, 224, 236, 0.06) !important;
+    border: 1px solid var(--bs-border) !important;
+}
+
+html .AppButtonsContainer .MenuButton:hover {
+    background: var(--bs-accent-soft) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+/* 7.1 Darker dense high-contrast cards for Game Page sections */
+html .AppDetailsSection {
+    border-radius: var(--bs-radius-xl) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+    overflow: hidden;
+}
+
+html .AppDetailsSection > h2.SectionHeader {
+    background: rgba(24, 17, 21, 0.88) !important;
+    border-bottom: 1px solid var(--bs-border) !important;
+    color: var(--bs-accent-bright) !important;
+    font-family: var(--bs-font-display) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
+    padding: 8px 16px !important;
+    margin: 0 !important;
+}
+
+html .AppDetailsSection > .AppDetailsSectionContainer {
+    margin: 0 !important;
+    background: var(--bs-glass-dense) !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border-radius: 0 0 var(--bs-radius-xl) var(--bs-radius-xl) !important;
+    box-shadow: none !important;
+}
+
+html .AppDetailsSection:not(:has(> h2.SectionHeader)) > .AppDetailsSectionContainer {
+    border-radius: var(--bs-radius-xl) !important;
+}
+
+html .AppGameInfoContainer > .Container,
+html .Spotlights .ReviewContainer,
+html .GamePlaySummaryContainer .BoxCarousel {
+    border-radius: var(--bs-radius-xl) !important;
+    background: var(--bs-glass-dense) !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border: 1px solid var(--bs-border) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html .AppDetailsSectionContainer .Highlight.HighlightDiv {
+    border-radius: var(--bs-radius-md) !important;
+    background: rgba(255, 224, 236, 0.05) !important;
+    border: 1px solid var(--bs-border) !important;
+}
+
+html .AppDetailsSectionContainer .Highlight.HighlightDiv.AllAchieved {
+    background: var(--bs-accent-soft) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+html .ActivityFeedContainer .PartnerEvent,
+html .AppActivityDay .Event .EventBody {
+    border-radius: var(--bs-radius-md) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-image: none !important;
+    background: rgba(24, 16, 21, 0.72) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+html .ActivityFeedContainer .PartnerEvent:hover {
+    border-color: var(--bs-accent-border) !important;
+    background: rgba(32, 20, 28, 0.82) !important;
+}
+
+html .ActivityFeedContainer .PartnerEvent > .Panel {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+html .ActivityFeedContainer .PartnerEvent .PartnerEventType {
+    color: var(--bs-accent-bright) !important;
+    font-family: var(--bs-font-mono) !important;
+}
+
+/* "ИЗБРАННОЕ" (Featured Event blue header bar) -> Rose Ash accent glass */
+html .EyKhYMC02pU-.XEyveC6uaY0-,
+html .FeaturedItem .FeaturedItemDetailsContainer .FeaturedItemHeader,
+html .Spotlights .FeaturedBanner,
+html .AppDetailsSection .SpotlightHeader {
+    background: linear-gradient(90deg, var(--bs-accent-soft), rgba(24, 16, 21, 0.85)) !important;
+    border-bottom: 1px solid var(--bs-accent-border) !important;
+    color: var(--bs-ink) !important;
+    font-family: var(--bs-font-display) !important;
+    letter-spacing: 0.03em;
+}
+
+/* "КРУПНОЕ ОБНОВЛЕНИЕ" (Major Update blue gradient card & left strip) -> Rose Ash accent card */
+html .PartnerEventLargeUpdate,
+html .ActivityFeedContainer .PartnerEventLargeUpdate.PartnerEventLargeUpdate {
+    border-image: none !important;
+    border-radius: var(--bs-radius-lg) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html .PartnerEventLargeUpdate .MajorUpdateContentContainer .LeftSideMajorUpdateBar,
+html .hje5SXfbNfg- {
+    display: none !important;
+}
+
+html .PartnerEventLargeUpdate .MajorUpdateContentContainer .PartnerEventLargeImage_Container,
+html .gD19oc1L2Rg-.iu02kPaiRx4-.G-ZtQEPcmLk- {
+    overflow: hidden !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    border-image: none !important;
+    border-radius: var(--bs-radius-lg) !important;
+    background: linear-gradient(135deg, var(--bs-accent-tint), rgba(20, 14, 18, 0.88)) !important;
+    box-shadow: var(--bs-highlight-top) !important;
+}
+
+html .PartnerEventLargeUpdate .MajorUpdateContentContainer .PartnerEventLargeImage_Container:hover,
+html .gD19oc1L2Rg-.iu02kPaiRx4-.G-ZtQEPcmLk-:hover {
+    border-color: var(--bs-accent-ring) !important;
+    box-shadow: var(--bs-highlight-top), 0 0 18px var(--bs-accent-glow) !important;
+}
+
+html .PartnerEventLargeUpdate .PartnerEventLargeImage_TextColumn .PartnerEventType.PartnerEventTypeUpdate {
+    color: var(--bs-accent-bright) !important;
+    font-family: var(--bs-font-mono) !important;
+}
+
+/* "ПРОКРУТИТЬ ВВЕРХ" button above Dynamic Island */
+html .ContentFrame > div:has(> .ScrollToTopButton) {
+    bottom: 64px !important;
+}
+
+html .ContentFrame .ScrollToTopButton > div {
+    border-radius: var(--bs-radius-pill) !important;
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    box-shadow: 0 4px 16px var(--bs-accent-glow) !important;
+    font-weight: 600 !important;
+}
+
+html .PostTextEntry:is(.AddToFeed, .AddReply) textarea.PostTextEntryArea {
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    background: rgba(10, 7, 10, 0.65) !important;
+    color: var(--bs-fg) !important;
+}
+
+html .AppDetailsSectionContainer .Screenshots .Thumbnail,
+html .CardsSection .CardWrapper .Card .CardContainer,
+html .AppOverviewRow .CommunityItem:not(.Blank) {
+    border-radius: var(--bs-radius-md) !important;
+    background-color: rgba(20, 14, 18, 0.85) !important;
+}

@@ -1,0 +1,77 @@
+/* ==========================================================================
+   css/tokens.css - Better Steam design tokens (Rose Ash + Adaptive Accent)
+   ========================================================================== */
+
+:root {
+    /* Wallpaper & frosted glass defaults (overridden by Millennium sliders & JS) */
+    --bs-bg-url: url("../assets/bg-default.jpg");
+    --bs-bg-blur: 6px;
+    --bs-bg-brightness: 70%;
+    --bs-panel-alpha: 52%;
+    --bs-auto-accent-enabled: 1;
+
+    /* Final adaptive accents: JS sets --bs-auto-* when enabled, else falls back to Rose Ash / user color */
+    --bs-accent: var(--bs-auto-accent, var(--bs-user-accent, #F07FAE));
+    --bs-accent-bright: var(--bs-auto-accent-bright, var(--bs-user-accent-bright, #F6A9C6));
+    --bs-accent-alt: var(--bs-auto-accent-alt, var(--bs-user-accent-alt, #FFCDCC));
+    --bs-on-accent: #1F0D17;
+
+    /* Derived translucent accent tokens */
+    --bs-accent-soft: rgb(from var(--bs-accent) r g b / 0.16);
+    --bs-accent-tint: rgb(from var(--bs-accent) r g b / 0.10);
+    --bs-accent-glow: rgb(from var(--bs-accent) r g b / 0.38);
+    --bs-accent-ring: rgb(from var(--bs-accent) r g b / 0.58);
+    --bs-accent-border: rgb(from var(--bs-accent) r g b / 0.34);
+
+    /* Dark Rose-Graphite base surfaces */
+    --bs-bg-deep: #070507;
+    --bs-bg-base: #0C080B;
+    --bs-bg-elevated: #140E12;
+    --bs-bg-raised: #1D151A;
+    --bs-bg-hover: #281E24;
+
+    /* Frosted glass surface materials driven by --bs-panel-alpha */
+    --bs-glass-light: color-mix(in srgb, var(--bs-bg-base) calc(var(--bs-panel-alpha) * 0.65), transparent);
+    --bs-glass-panel: color-mix(in srgb, var(--bs-bg-elevated) var(--bs-panel-alpha), transparent);
+    --bs-glass-dense: color-mix(in srgb, var(--bs-bg-elevated) min(92%, calc(var(--bs-panel-alpha) + 28%)), transparent);
+    --bs-glass-solid: color-mix(in srgb, var(--bs-bg-elevated) 90%, transparent);
+    --bs-glass-blur: blur(12px) saturate(120%);
+    --bs-glass-blur-heavy: blur(20px) saturate(135%);
+
+    /* Text & borders */
+    --bs-ink: #FFF2F7;
+    --bs-fg: #F5EAF0;
+    --bs-fg-muted: #B09DA7;
+    --bs-fg-subtle: rgba(245, 234, 240, 0.54);
+    --bs-border: rgba(255, 224, 236, 0.10);
+    --bs-border-hover: rgba(255, 224, 236, 0.20);
+    --bs-border-strong: rgba(255, 224, 236, 0.16);
+    --bs-highlight-top: inset 0 1px 0 rgba(255, 232, 242, 0.09);
+
+    /* Semantic statuses */
+    --bs-ok: #7EE2A8;
+    --bs-warn: #F2C97D;
+    --bs-danger: #F26B6B;
+
+    /* Typography: Grenze Gotisch (Latin) + Cormorant Unicase (Cyrillic) */
+    --bs-font-display: "Grenze Gotisch", "Cormorant Unicase", Georgia, serif;
+    --bs-font-ui: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    --bs-font-mono: "Geist Mono", "JetBrains Mono", "Cascadia Code", monospace;
+
+    /* Radii & shadows */
+    --bs-radius-sm: 6px;
+    --bs-radius-md: 10px;
+    --bs-radius-lg: 14px;
+    --bs-radius-xl: 18px;
+    --bs-radius-pill: 999px;
+
+    --bs-shadow-panel: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--bs-border);
+    --bs-shadow-float: 0 12px 36px rgba(0, 0, 0, 0.58), 0 0 0 1px var(--bs-border-hover), var(--bs-highlight-top);
+    --bs-shadow-accent: 0 0 22px var(--bs-accent-glow);
+
+    /* Motion */
+    --bs-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --bs-dur-fast: 150ms;
+    --bs-dur-base: 260ms;
+    --bs-dur-slow: 420ms;
+}

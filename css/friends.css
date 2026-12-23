@@ -1,0 +1,73 @@
+/* ==========================================================================
+   css/friends.css - Friends List & Chat Window (frosted glass over wallpaper)
+   ========================================================================== */
+
+html .friendsui-container,
+html .friendlist,
+html .FriendsListContent,
+html .friendlistListContainer,
+html .chatWindow,
+html .chatDialogs,
+html .chatHistoryScroll {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+html .currentUserContainer,
+html .friendListHeaderContainer,
+html .socialListTab,
+html .chatTabs,
+html .chatHeader {
+    background: var(--bs-glass-panel) !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border-bottom: 1px solid var(--bs-border) !important;
+}
+
+html .friendGroup .groupName {
+    background: rgba(20, 14, 18, 0.55) !important;
+    border-radius: var(--bs-radius-sm);
+    margin: 4px 8px;
+    padding: 4px 10px;
+    font-family: var(--bs-font-display) !important;
+    font-size: 14px !important;
+    color: var(--bs-accent-bright) !important;
+}
+
+html .friendlistListContainer .friend {
+    border-radius: var(--bs-radius-md);
+    margin-inline: 6px;
+    transition: background-color var(--bs-dur-fast) ease;
+}
+
+html .friendlistListContainer .friend:hover {
+    background: rgba(255, 224, 236, 0.08) !important;
+}
+
+html .friendListFooter {
+    background: var(--bs-glass-panel) !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border-top: 1px solid var(--bs-border) !important;
+    box-shadow: none !important;
+}
+
+/* Chat messages & input */
+html .chatWindow .msg {
+    border-radius: var(--bs-radius-md);
+}
+
+html .chatWindow .chatEntry {
+    background: var(--bs-glass-dense) !important;
+    -webkit-backdrop-filter: var(--bs-glass-blur);
+    backdrop-filter: var(--bs-glass-blur);
+    border-top: 1px solid var(--bs-border) !important;
+}
+
+html .chatWindow textarea.chatentry_chatTextarea_3eJOB,
+html .chatWindow textarea {
+    background: rgba(10, 7, 10, 0.65) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}

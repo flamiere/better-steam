@@ -1,0 +1,22 @@
+/* Keep library game list visible on Store & Community tabs (Dec 2026 Steam hashes) */
+html .XE0-5ReyAJc-:has(.HlxcAb-IEBU-[style*="display: none;"]) {
+    flex-direction: row !important;
+}
+
+html .HlxcAb-IEBU-[style*="display: none;"] {
+    display: flex !important;
+    flex: 0 0 264px !important;
+    width: 264px !important;
+    max-width: 264px !important;
+    min-width: 220px !important;
+}
+
+html .HlxcAb-IEBU-[style*="display: none;"] .uht8-6ZJUF0- {
+    flex-grow: 1 !important;
+    max-width: unset !important;
+    width: 100% !important;
+}
+
+html .HlxcAb-IEBU-[style*="display: none;"] .OnJ8dHEJeWk- {
+    display: none !important;
+}

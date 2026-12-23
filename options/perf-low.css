@@ -1,0 +1,14 @@
+/* Low performance mode: disable heavy backdrop blurs and continuous sparks */
+:root {
+    --bs-glass-blur: none !important;
+    --bs-glass-blur-heavy: none !important;
+}
+
+* {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+html .Draggable.HoversEnabled .LibraryItemBox::before {
+    animation: none !important;
+}

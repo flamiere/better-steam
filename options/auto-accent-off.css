@@ -1,0 +1,7 @@
+/* Disable automatic wallpaper accent extraction (use Rose Ash / manual Colors) */
+:root {
+    --bs-auto-accent-enabled: 0 !important;
+    --bs-accent: var(--bs-user-accent, #F07FAE) !important;
+    --bs-accent-bright: var(--bs-user-accent-bright, #F6A9C6) !important;
+    --bs-accent-alt: var(--bs-user-accent-alt, #FFCDCC) !important;
+}

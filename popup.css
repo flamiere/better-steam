@@ -1,0 +1,58 @@
+/* ==========================================================================
+   popup.css - Context menus & dropdown popups (single crisp border, no skew)
+   ========================================================================== */
+
+@import url("./root-colors.css");
+@import url("./css/tokens.css");
+@import url("./css/base.css");
+
+html, body {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Apply frame strictly to the outer menu container so no double border appears */
+html .contextMenu {
+    box-sizing: border-box !important;
+    border-radius: var(--bs-radius-md) !important;
+    background: color-mix(in srgb, var(--bs-bg-elevated) 94%, transparent) !important;
+    border: 1px solid var(--bs-border-hover) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), var(--bs-highlight-top) !important;
+    padding: 4px !important;
+    color: var(--bs-fg) !important;
+    overflow: hidden !important;
+}
+
+/* Inner wrapper stays completely borderless and flush */
+html .contextMenu .contextMenuContents,
+html .DialogMenuPosition > div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html .contextMenu .contextMenuItem {
+    border-radius: var(--bs-radius-sm) !important;
+    color: var(--bs-fg-muted) !important;
+    padding: 6px 10px !important;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+html .contextMenu .contextMenuItem:hover {
+    background: var(--bs-accent-soft) !important;
+    color: var(--bs-ink) !important;
+}
+
+html .contextMenu .contextMenuSectionHeader {
+    color: var(--bs-accent-bright) !important;
+    font-family: var(--bs-font-display) !important;
+}
+
+html .contextMenu .contextMenuSeparator {
+    background: var(--bs-border) !important;
+    margin: 4px 6px !important;
+}

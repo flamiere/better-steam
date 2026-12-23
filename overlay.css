@@ -1,0 +1,21 @@
+/* ==========================================================================
+   overlay.css - In-Game Steam Overlay
+   ========================================================================== */
+
+@import url("./root-colors.css");
+@import url("./css/tokens.css");
+@import url("./css/base.css");
+
+html .OverlayDesktopWindow,
+html .OverlayPopupBody {
+    color: var(--bs-fg);
+}
+
+html .OverlayToolbar,
+html .OverlayPanel,
+html .DialogContent {
+    border-radius: var(--bs-radius-lg) !important;
+    background: rgba(16, 11, 14, 0.84) !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    box-shadow: var(--bs-shadow-float) !important;
+}

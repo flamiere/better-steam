@@ -1,0 +1,5 @@
+/* Disable asymmetric dual-spark border on game covers */
+html .Draggable.HoversEnabled .LibraryItemBox::before {
+    display: none !important;
+    animation: none !important;
+}

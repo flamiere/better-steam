@@ -1,0 +1,15 @@
+/* ==========================================================================
+   main.css - Better Steam entry point
+   ========================================================================== */
+
+@import url("./root-colors.css");
+@import url("./css/tokens.css");
+@import url("./css/base.css");
+@import url("./css/background.css");
+@import url("./css/header.css");
+@import url("./css/library.css");
+@import url("./css/dynamic-island.css");
+@import url("./css/game-page.css");
+@import url("./css/downloads.css");
+@import url("./css/settings.css");
+@import url("./css/friends.css");

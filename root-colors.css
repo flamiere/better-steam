@@ -1,0 +1,23 @@
+/* ==========================================================================
+   root-colors.css - Customizable colors in Millennium (opaque #hex only!)
+   Default palette: Rose Ash. When "Auto accent from wallpaper" is On, JS
+   overrides --bs-auto-accent dynamically from the active wallpaper image.
+   ========================================================================== */
+
+:root {
+    /*
+     * @name Accent color (Rose Ash default)
+     * @description Main accent color when Auto Accent is turned off
+     */
+    --bs-user-accent: #F07FAE;
+    /*
+     * @name Bright accent
+     * @description Lighter highlight accent for glows and active states
+     */
+    --bs-user-accent-bright: #F6A9C6;
+    /*
+     * @name Secondary accent
+     * @description Secondary spark and ambient highlight color
+     */
+    --bs-user-accent-alt: #FFCDCC;
+}

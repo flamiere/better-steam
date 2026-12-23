@@ -1,0 +1,166 @@
+{
+    "name": "Better Steam",
+    "author": "flamiere",
+    "description": "Frosted-glass dark gothic Steam theme with hot-swappable 16:9 wallpaper, auto-extracted adaptive accent colors, floating capsule header, persistent sidebar, asymmetric cover sparks, and an interactive Dynamic Island.",
+    "version": "1.0.0",
+    "tags": ["Glass", "Gothic", "Dark", "Adaptive", "Dynamic Island"],
+    "github": {
+        "owner": "flamiere",
+        "repo_name": "better-steam"
+    },
+
+    "RootColors": "root-colors.css",
+    "Steam-WebKit": "webkit.css",
+
+    "Conditions": {
+        "Background blur": {
+            "description": "Frosted-glass blur strength on the wallpaper (default: 6px).",
+            "tab": "Appearance",
+            "default": 6,
+            "slider": {
+                "cssVariable": "--bs-bg-blur",
+                "min": 0,
+                "max": 24,
+                "step": 1,
+                "unit": "px"
+            }
+        },
+        "Background brightness": {
+            "description": "Wallpaper brightness behind the interface (default: 70%).",
+            "tab": "Appearance",
+            "default": 70,
+            "slider": {
+                "cssVariable": "--bs-bg-brightness",
+                "min": 35,
+                "max": 100,
+                "step": 5,
+                "unit": "%"
+            }
+        },
+        "Panel opacity": {
+            "description": "Density of frosted-glass panels (default: 52%).",
+            "tab": "Appearance",
+            "default": 52,
+            "slider": {
+                "cssVariable": "--bs-panel-alpha",
+                "min": 25,
+                "max": 90,
+                "step": 5,
+                "unit": "%"
+            }
+        },
+        "Auto accent from wallpaper": {
+            "description": "Automatically extracts accent colors from the current wallpaper (falls back to Rose Ash or your custom accent in Colors).",
+            "tab": "Appearance",
+            "default": "On",
+            "values": {
+                "On": {},
+                "Off": {
+                    "TargetCss": { "affects": [".*"], "src": "options/auto-accent-off.css" }
+                }
+            }
+        },
+        "Cover spark border": {
+            "description": "Two asymmetric glowing sparks racing around game cover borders on hover.",
+            "tab": "Appearance",
+            "default": "On",
+            "values": {
+                "On": {},
+                "Off": {
+                    "TargetCss": { "affects": ["^(Steam|Steam Games List)$"], "src": "options/sparks-off.css" }
+                }
+            }
+        },
+        "Performance mode": {
+            "description": "Low disables heavy backdrop-filter blurs and continuous animations.",
+            "tab": "Appearance",
+            "default": "Full",
+            "values": {
+                "Full": {},
+                "Low": {
+                    "TargetCss": { "affects": [".*"], "src": "options/perf-low.css" }
+                }
+            }
+        },
+        "Bottom bar": {
+            "description": "Dynamic Island (morphing pill with live downloads, running game, friends & wallpaper swap) or Classic glass bar.",
+            "tab": "Layout",
+            "default": "Dynamic Island",
+            "values": {
+                "Dynamic Island": {},
+                "Classic glass": {
+                    "TargetCss": { "affects": ["^(Steam|Steam Games List)$"], "src": "options/classic-bottom.css" }
+                }
+            }
+        },
+        "Always show library sidebar": {
+            "description": "Keep your game list visible on Store and Community tabs (experimental — may shift Store viewport on some Steam builds).",
+            "tab": "Layout",
+            "default": "Off",
+            "values": {
+                "On": {
+                    "TargetCss": { "affects": ["^(Steam|Steam Games List)$"], "src": "options/always-sidebar.css" }
+                },
+                "Off": {}
+            }
+        },
+        "What's New shelf": {
+            "description": "Show or hide the What's New shelf at the top of the library.",
+            "tab": "Layout",
+            "default": "Show",
+            "values": {
+                "Show": {},
+                "Hide": {
+                    "TargetCss": { "affects": ["^(Steam|Steam Games List)$"], "src": "options/hide-whats-new.css" }
+                }
+            }
+        },
+        "Wallet balance": {
+            "description": "Hide wallet balance in the top bar for privacy.",
+            "tab": "Layout",
+            "default": "Hide",
+            "values": {
+                "Hide": {
+                    "TargetCss": { "affects": ["^(Steam|Steam Games List)$"], "src": "options/hide-wallet.css" }
+                },
+                "Show": {}
+            }
+        }
+    },
+
+    "Patches": [
+        {
+            "MatchRegexString": "^(Steam|Steam Games List)$",
+            "TargetCss": "main.css",
+            "TargetJs": "js/better-steam.js"
+        },
+        {
+            "MatchRegexString": ".ModalDialogPopup",
+            "TargetCss": "main.css",
+            "TargetJs": "js/sync-theme.js"
+        },
+        {
+            "MatchRegexString": ".friendsui-container",
+            "TargetCss": "main.css",
+            "TargetJs": "js/sync-theme.js"
+        },
+        {
+            "MatchRegexString": ".ContextMenuPopup",
+            "TargetCss": "popup.css",
+            "TargetJs": "js/sync-theme.js"
+        },
+        {
+            "MatchRegexString": ".DesktopToastContainer",
+            "TargetCss": "toast.css",
+            "TargetJs": "js/sync-theme.js"
+        },
+        {
+            "MatchRegexString": "^SP Overlay:.*",
+            "TargetCss": "overlay.css"
+        },
+        {
+            "MatchRegexString": "^(Sign in to Steam|Войти в Steam|Вхід до Steam|Se connecter à Steam|Bei Steam anmelden|Iniciar sesión en Steam|Accedi a Steam|Steamにサインイン|Steam 로그인|登录 Steam)$",
+            "TargetCss": "login.css"
+        }
+    ]
+}
