@@ -16,6 +16,10 @@
     --bs-accent-alt: var(--bs-auto-accent-alt, var(--bs-user-accent-alt, #FFCDCC));
     --bs-on-accent: #1F0D17;
 
+    /* Remap Steam's internal Gamepad/Desktop blue token to Better Steam's accent */
+    --gpColor-Blue: var(--bs-accent);
+    --gpColor-BlueHi: var(--bs-accent-bright);
+
     /* Derived translucent accent tokens */
     --bs-accent-soft: rgb(from var(--bs-accent) r g b / 0.16);
     --bs-accent-tint: rgb(from var(--bs-accent) r g b / 0.10);

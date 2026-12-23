@@ -494,6 +494,126 @@ html .profile_page .achievement_progress_bar_ctn > div,
     color: var(--bs-ok) !important;
 }
 
+/* Sub-profile header bar (Trading Cards / Badges & Friends That Play) */
+.profile_small_header_bg {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.profile_small_header_texture {
+    max-width: 976px !important;
+    margin: 0 auto 14px !important;
+    background:
+        radial-gradient(80% 100% at 15% 0%, rgb(from var(--bs-accent) r g b / 0.14), transparent 65%),
+        linear-gradient(180deg, rgba(24, 16, 21, 0.92), rgba(16, 11, 14, 0.94)) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+.profile_small_header_name a,
+.profile_small_header_location {
+    font-family: var(--bs-font-display) !important;
+    color: var(--bs-ink) !important;
+}
+
+/* Trading Cards & Badges page (/gamecards/) */
+.badge_detail_tasks,
+.badge_row,
+.badge_row_inner,
+.badge_current,
+.badge_card_set_card,
+.badge_detail_tasks_rule {
+    background: var(--bs-glass-dense) !important;
+    background-image: none !important;
+    border-color: var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+.badge_row {
+    border: 1px solid var(--bs-border) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+.badge_row_inner {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.badge_title,
+.badge_title_row .badge_title {
+    font-family: var(--bs-font-display) !important;
+    color: var(--bs-ink) !important;
+}
+
+.badge_card_drop_info,
+.progress_info_bold,
+.badge_title_playgame a {
+    color: var(--bs-accent-bright) !important;
+}
+
+.badge_card_set_card {
+    border: 1px solid var(--bs-border) !important;
+    transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.badge_card_set_card:hover {
+    border-color: var(--bs-accent-border) !important;
+    transform: translateY(-2px);
+}
+
+.btn_blue_white_innerfade,
+.btn_blue_white_innerfade > span,
+.btn_grey_black,
+.btn_grey_black > span {
+    background: rgba(255, 224, 236, 0.08) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+.btn_blue_white_innerfade:hover,
+.btn_blue_white_innerfade:hover > span,
+.btn_grey_black:hover,
+.btn_grey_black:hover > span {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    border-color: transparent !important;
+    color: var(--bs-on-accent) !important;
+}
+
+/* "Friends That Play" page (/friendsthatplay/) */
+.friendBlock,
+.friend_block_v2,
+.friendBlock.online,
+.friendBlock.in-game,
+.friendBlock.offline {
+    background: rgba(24, 16, 21, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.friendBlock:hover,
+.friend_block_v2:hover {
+    background: rgba(34, 22, 29, 0.94) !important;
+    border-color: var(--bs-accent-border) !important;
+    transform: translateY(-1px);
+}
+
+.friendBlock.online .friendBlockContent,
+.friendBlock.online .friendSmallText {
+    color: var(--bs-accent-bright) !important;
+}
+
+.friendBlock.in-game .friendBlockContent {
+    color: var(--bs-ok) !important;
+}
+
 /* --------------------------------------------------------------------------
    6. Shared Store & Community cards, buttons, links, tags & footer
    -------------------------------------------------------------------------- */
