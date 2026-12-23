@@ -213,6 +213,8 @@ html [data-featuretarget="store-menu-v7"] input {
 
 html [data-featuretarget="store-menu-v7"] button[type="submit"],
 html [data-featuretarget="store-menu-v7"] a[aria-label*="Search"],
+html body #StoreTemplate [role="navigation"] form[role="search"] button[type="submit"],
+html body #StoreTemplate form[role="search"] button,
 #store_search_link {
     background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
     color: var(--bs-on-accent) !important;
@@ -755,6 +757,7 @@ html body.v6.explore .discovery_queue .begin_exploring::after {
 }
 
 html body.v6.explore h3,
+html body.v6.explore .leftcol .faq_question,
 html body.v6.explore .discovery_queue_faq h3,
 html body.v6.explore .dq_faq h3 {
     color: var(--bs-accent-bright) !important;
@@ -770,9 +773,17 @@ html body:has(> #StoreTemplate),
     background-attachment: fixed !important;
 }
 
-/* Wishlist game cards & tags */
-#StoreTemplate [data-index] > div {
-    background: rgba(22, 14, 19, 0.88) !important;
+/* Clear inner blue-slate page wrappers on Personal Calendar & Wishlist */
+#StoreTemplate > div,
+#StoreTemplate > div > div:not([role="navigation"]):not([data-index]) {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Wishlist game cards, inner panels & tags */
+#StoreTemplate [data-index] > div,
+#StoreTemplate [data-index] > div > .Panel {
+    background: rgba(22, 14, 19, 0.90) !important;
     background-image: none !important;
     border: 1px solid var(--bs-border) !important;
     border-radius: var(--bs-radius-lg) !important;
@@ -782,7 +793,19 @@ html body:has(> #StoreTemplate),
 
 #StoreTemplate [data-index] > div:hover {
     border-color: var(--bs-accent-border) !important;
-    background: rgba(30, 19, 26, 0.94) !important;
+    background: rgba(30, 19, 26, 0.95) !important;
+}
+
+#StoreTemplate [data-index] > div > .Panel {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* Points Shop & News Hub inner canvas cleanup */
+#application_root > div {
+    background-color: transparent !important;
+    background-image: none !important;
 }
 
 /* Calendar & Charts containers / left sidebar */
