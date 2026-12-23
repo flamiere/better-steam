@@ -16,9 +16,38 @@
     --bs-accent-alt: var(--bs-auto-accent-alt, var(--bs-user-accent-alt, #FFCDCC));
     --bs-on-accent: #1F0D17;
 
-    /* Remap Steam's internal Gamepad/Desktop blue token to Better Steam's accent */
+    /* Remap Steam's internal Gamepad/Desktop blue & Radix design-system tokens
+       (powers the Dec 2026 Achievements modal, progress bars & modern dialogs) */
     --gpColor-Blue: var(--bs-accent);
     --gpColor-BlueHi: var(--bs-accent-bright);
+    --color-progress-bar-foreground: var(--bs-accent);
+    --color-progress-bar-background: rgba(255, 224, 236, 0.10);
+
+    --color-greyneutral-1: #070507;
+    --color-greyneutral-2: #0C080B;
+    --color-greyneutral-3: #140E12;
+    --color-greyneutral-4: #1D151A;
+    --color-greyneutral-5: #261C22;
+    --color-greyneutral-6: #30242B;
+    --color-greyneutral-7: #3B2D35;
+    --color-greyneutral-8: #4A3943;
+    --color-greyneutral-9: #5C4954;
+    --color-greyneutral-10: var(--bs-fg-subtle);
+    --color-greyneutral-11: var(--bs-fg-muted);
+    --color-greyneutral-12: var(--bs-ink);
+
+    --color-blue-1: #180E14;
+    --color-blue-2: #20121B;
+    --color-blue-3: #2A1622;
+    --color-blue-4: #381C2D;
+    --color-blue-5: #4A243A;
+    --color-blue-6: #622E4C;
+    --color-blue-7: #853E66;
+    --color-blue-8: var(--bs-accent);
+    --color-blue-9: var(--bs-accent);
+    --color-blue-10: var(--bs-accent-bright);
+    --color-blue-11: var(--bs-accent-bright);
+    --color-blue-12: var(--bs-ink);
 
     /* Derived translucent accent tokens */
     --bs-accent-soft: rgb(from var(--bs-accent) r g b / 0.16);
@@ -78,4 +107,24 @@
     --bs-dur-fast: 150ms;
     --bs-dur-base: 260ms;
     --bs-dur-slow: 420ms;
+}
+
+/* Override Steam's [data-accent-color] scope used by Dec 2026 Achievements modal */
+html [data-accent-color],
+html [data-accent-color="blue"] {
+    --color-accent-1: #180E14 !important;
+    --color-accent-2: #20121B !important;
+    --color-accent-3: #2A1622 !important;
+    --color-accent-4: #381C2D !important;
+    --color-accent-5: #4A243A !important;
+    --color-accent-6: #622E4C !important;
+    --color-accent-7: #853E66 !important;
+    --color-accent-8: var(--bs-accent) !important;
+    --color-accent-9: var(--bs-accent) !important;
+    --color-accent-10: var(--bs-accent-bright) !important;
+    --color-accent-11: var(--bs-accent-bright) !important;
+    --color-accent-12: var(--bs-ink) !important;
+    --color-accent-contrast: var(--bs-on-accent) !important;
+    --color-progress-bar-foreground: var(--bs-accent) !important;
+    --gpColor-Blue: var(--bs-accent) !important;
 }
