@@ -156,9 +156,10 @@ h1, h2,
 }
 
 /* --------------------------------------------------------------------------
-   2. Store Mega-Menu v7 (full edge-to-edge uniform dark fill, no left seam!)
+   2. Store Mega-Menu v7 (works on BOTH body.v6 AND #StoreTemplate pages:
+      Wishlist, Personal Calendar, Charts, Points Shop, Search!)
    -------------------------------------------------------------------------- */
-html body.v6 [data-featuretarget="store-menu-v7"],
+html [data-featuretarget="store-menu-v7"],
 .store_nav_bg,
 #store_nav_area .store_nav_bg,
 .store_header {
@@ -169,10 +170,11 @@ html body.v6 [data-featuretarget="store-menu-v7"],
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] > div,
-html body.v6 [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]),
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"],
-html body.v6 .StoreMenuLoadingPlaceholder > .PlaceholderInner {
+html [data-featuretarget="store-menu-v7"] > div,
+html [data-featuretarget="store-menu-v7"] :has(> [role="navigation"]),
+html [data-featuretarget="store-menu-v7"] [role="navigation"],
+html #StoreTemplate div:has(> [role="navigation"]),
+html .StoreMenuLoadingPlaceholder > .PlaceholderInner {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -180,37 +182,37 @@ html body.v6 .StoreMenuLoadingPlaceholder > .PlaceholderInner {
     box-shadow: none !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] :is(button[role="button"], a) {
+html [data-featuretarget="store-menu-v7"] [role="navigation"] :is(button[role="button"], a) {
     color: var(--bs-fg-muted) !important;
     border-radius: var(--bs-radius-sm) !important;
     transition: color 140ms ease, background-color 140ms ease;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] :is(button[role="button"], a):hover,
-html body.v6 [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] {
+html [data-featuretarget="store-menu-v7"] [role="navigation"] :is(button[role="button"], a):hover,
+html [data-featuretarget="store-menu-v7"] [role="navigation"] button[aria-expanded="true"] {
     color: var(--bs-ink) !important;
     background-color: var(--bs-accent-tint) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"] {
+html [data-featuretarget="store-menu-v7"] form[role="search"] {
     background: rgba(10, 7, 10, 0.72) !important;
     border: 1px solid var(--bs-border-strong) !important;
     border-radius: var(--bs-radius-md) !important;
     overflow: hidden;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] form[role="search"]:focus-within {
+html [data-featuretarget="store-menu-v7"] form[role="search"]:focus-within {
     border-color: var(--bs-accent) !important;
     box-shadow: 0 0 0 2px var(--bs-accent-soft) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] input {
+html [data-featuretarget="store-menu-v7"] input {
     background: transparent !important;
     color: var(--bs-fg) !important;
 }
 
-html body.v6 [data-featuretarget="store-menu-v7"] button[type="submit"],
-html body.v6 [data-featuretarget="store-menu-v7"] a[aria-label*="Search"],
+html [data-featuretarget="store-menu-v7"] button[type="submit"],
+html [data-featuretarget="store-menu-v7"] a[aria-label*="Search"],
 #store_search_link {
     background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
     color: var(--bs-on-accent) !important;
@@ -723,4 +725,98 @@ a:hover {
 #footer a:hover,
 .footer_content a:hover {
     color: var(--bs-accent-bright) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Discovery Queue (/explore/), Wishlist (/wishlist/), Personal Calendar,
+      Points Shop (/points/shop/), Steam News Hub (/news/) & Charts (/charts/)
+   -------------------------------------------------------------------------- */
+
+/* Discovery Queue (/explore/) */
+html body.v6.explore .discovery_queue_customize_ctn,
+html body.v6.explore .responsive_explore_activity .explore_rightcol_box {
+    background: var(--bs-glass-dense) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html body.v6.explore .discovery_queue .begin_exploring {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    font-weight: 700 !important;
+    border-radius: var(--bs-radius-md) !important;
+    box-shadow: 0 6px 22px var(--bs-accent-glow) !important;
+}
+
+html body.v6.explore .discovery_queue .begin_exploring::after {
+    border-left-color: var(--bs-accent-bright) !important;
+}
+
+html body.v6.explore h3,
+html body.v6.explore .discovery_queue_faq h3,
+html body.v6.explore .dq_faq h3 {
+    color: var(--bs-accent-bright) !important;
+}
+
+/* Modern React Store Engine (#StoreTemplate: Wishlist, Calendar, Charts) */
+html body:has(> #StoreTemplate),
+#StoreTemplate {
+    background-color: var(--bs-bg-base) !important;
+    background-image:
+        radial-gradient(90% 50% at 50% 0%, rgb(from var(--bs-accent) r g b / 0.14), transparent 65%),
+        linear-gradient(180deg, #100A0E 0%, #0A0709 60%, #070507 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Wishlist game cards & tags */
+#StoreTemplate [data-index] > div {
+    background: rgba(22, 14, 19, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+#StoreTemplate [data-index] > div:hover {
+    border-color: var(--bs-accent-border) !important;
+    background: rgba(30, 19, 26, 0.94) !important;
+}
+
+/* Calendar & Charts containers / left sidebar */
+#StoreTemplate .Panel:has(> a[href*="/charts/"]),
+#StoreTemplate nav,
+#StoreTemplate aside {
+    background: rgba(18, 12, 16, 0.88) !important;
+    background-image: none !important;
+    border-color: var(--bs-border) !important;
+}
+
+/* Points Shop (/points/shop/) & News Hub (/news/) */
+html body.events_hub,
+html body.events_hub #application_root,
+#application_root {
+    background-color: var(--bs-bg-base) !important;
+    background-image:
+        radial-gradient(90% 50% at 50% 0%, rgb(from var(--bs-accent) r g b / 0.14), transparent 65%),
+        linear-gradient(180deg, #100A0E 0%, #0A0709 60%, #070507 100%) !important;
+    background-attachment: fixed !important;
+}
+
+#application_root nav,
+#application_root aside {
+    background: rgba(18, 12, 16, 0.90) !important;
+    background-image: none !important;
+    border-right: 1px solid var(--bs-border) !important;
+}
+
+#application_root [class*="EventRow"],
+#application_root [class*="Upcoming"],
+#application_root [class*="RewardItem"],
+#application_root [class*="SectionContainer"] {
+    background: rgba(22, 14, 19, 0.86) !important;
+    border-color: var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
 }
