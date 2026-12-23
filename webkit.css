@@ -763,7 +763,9 @@ html body.v6.explore .dq_faq h3 {
     color: var(--bs-accent-bright) !important;
 }
 
-/* Modern React Store Engine (#StoreTemplate: Wishlist, Calendar, Charts) */
+/* ==========================================================================
+   Modern React Store Engine (#StoreTemplate: Wishlist, Calendar, Charts)
+   ========================================================================== */
 html body:has(> #StoreTemplate),
 #StoreTemplate {
     background-color: var(--bs-bg-base) !important;
@@ -773,17 +775,117 @@ html body:has(> #StoreTemplate),
     background-attachment: fixed !important;
 }
 
-/* Clear inner blue-slate page wrappers on Personal Calendar & Wishlist */
-#StoreTemplate > div,
-#StoreTemplate > div > div:not([role="navigation"]):not([data-index]) {
-    background-color: transparent !important;
+/* Store top navigation strip on #StoreTemplate (Wishlist, Calendar, Charts) */
+html body #StoreTemplate .WCG-2-OYepA- {
+    background: rgba(18, 12, 16, 0.88) !important;
     background-image: none !important;
+    border-bottom: 1px solid var(--bs-border) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(12px) !important;
 }
 
-/* Wishlist game cards, inner panels & tags */
-#StoreTemplate [data-index] > div,
-#StoreTemplate [data-index] > div > .Panel {
-    background: rgba(22, 14, 19, 0.90) !important;
+html body #StoreTemplate .TU-7RxpTpy4- > form {
+    background: rgba(14, 9, 12, 0.82) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    overflow: hidden !important;
+}
+
+html body #StoreTemplate .TU-7RxpTpy4- > form:focus-within {
+    border-color: var(--bs-accent-border) !important;
+    box-shadow: 0 0 0 2px var(--bs-accent-soft) !important;
+}
+
+html body #StoreTemplate .S-0LcpbLAf8-,
+html body #StoreTemplate .S-0LcpbLAf8-:hover,
+html body #StoreTemplate .S-0LcpbLAf8-:focus {
+    background: transparent !important;
+    border: none !important;
+    color: var(--bs-fg) !important;
+    box-shadow: none !important;
+}
+
+html body #StoreTemplate .et-RRc3JMu8- {
+    background: var(--bs-accent) !important;
+    background-image: none !important;
+    color: #0D090B !important;
+    border-radius: 0 !important;
+}
+
+html body #StoreTemplate .et-RRc3JMu8-:hover {
+    background: var(--bs-accent-bright) !important;
+}
+
+html body #StoreTemplate .SdFPqnbn0yI- {
+    background: rgba(18, 12, 16, 0.96) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html body #StoreTemplate a.S-0da5Ll-j0- {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+html body #StoreTemplate a.S-0da5Ll-j0-:hover,
+html body #StoreTemplate a.S-0da5Ll-j0-.mNGHDmmBgX8- {
+    background: var(--bs-accent-soft) !important;
+}
+
+/* Popovers & Dropdowns on #StoreTemplate */
+html body:has(> #StoreTemplate) .h2hJmhz41JY-,
+html body #StoreTemplate .h2hJmhz41JY- {
+    background: rgba(20, 13, 18, 0.96) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+/* ==========================================================================
+   Wishlist (/wishlist/) — exact hashed React containers
+   ========================================================================== */
+html body #StoreTemplate .DFhzzTUhoEs- .QoJP0e0vzFA- {
+    background: rgba(18, 12, 16, 0.88) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+html body #StoreTemplate .DFhzzTUhoEs- .QoJP0e0vzFA-:focus {
+    border-color: var(--bs-accent-border) !important;
+    box-shadow: 0 0 0 2px var(--bs-accent-soft) !important;
+    outline: none !important;
+}
+
+html body #StoreTemplate .PzuczM6OUSY- {
+    background: rgba(24, 15, 21, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+html body #StoreTemplate .PzuczM6OUSY-:hover {
+    background: rgba(36, 22, 31, 0.94) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+html body #StoreTemplate .Vy3rNuKLunU- {
+    background: rgba(24, 15, 21, 0.80) !important;
+    border-color: var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-full) !important;
+}
+
+html body #StoreTemplate .Vy3rNuKLunU-._8hEc07LCoLU- {
+    background: var(--bs-accent-soft) !important;
+    border-color: var(--bs-accent-border) !important;
+    color: var(--bs-accent-bright) !important;
+}
+
+/* Wishlist game row cards (.PE-3oq-yIvg-) */
+html body #StoreTemplate .PE-3oq-yIvg- {
+    background: rgba(22, 14, 19, 0.88) !important;
     background-image: none !important;
     border: 1px solid var(--bs-border) !important;
     border-radius: var(--bs-radius-lg) !important;
@@ -791,33 +893,295 @@ html body:has(> #StoreTemplate),
     transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-#StoreTemplate [data-index] > div:hover {
+html body #StoreTemplate .PE-3oq-yIvg-:hover {
+    background: rgba(30, 19, 26, 0.94) !important;
     border-color: var(--bs-accent-border) !important;
-    background: rgba(30, 19, 26, 0.95) !important;
 }
 
-#StoreTemplate [data-index] > div > .Panel {
-    border: none !important;
-    box-shadow: none !important;
+html body #StoreTemplate .PE-3oq-yIvg-._59yvzd7T13A- {
+    background: rgba(18, 12, 16, 0.78) !important;
+}
+
+html body #StoreTemplate .PE-3oq-yIvg- ._9KYdPze1X3k- {
+    border-radius: var(--bs-radius-md) !important;
+    overflow: hidden !important;
+}
+
+html body #StoreTemplate .PE-3oq-yIvg- ._6QzykeEsckc- {
+    background: rgba(12, 8, 11, 0.65) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+/* Wishlist tags (.U3ndjc3qoW8-) */
+html body #StoreTemplate .U3ndjc3qoW8- {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-full) !important;
+    color: var(--bs-fg-muted) !important;
+}
+
+html body #StoreTemplate .U3ndjc3qoW8-:hover {
+    background: var(--bs-accent-soft) !important;
+    border-color: var(--bs-accent-border) !important;
+    color: var(--bs-fg) !important;
+}
+
+html body #StoreTemplate .Cj7J5QHbL-0- {
+    background: rgba(14, 9, 12, 0.82) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+/* Wishlist primary blue button ("Добавить в библиотеку") -> accent */
+html body:has(> #StoreTemplate) .oS2hPC3gY6k-,
+html body #StoreTemplate .oS2hPC3gY6k- {
+    border-radius: var(--bs-radius-md) !important;
+    color: #0D090B !important;
+    text-shadow: none !important;
+}
+
+html body:has(> #StoreTemplate) .oS2hPC3gY6k- > span,
+html body #StoreTemplate .oS2hPC3gY6k- > span {
+    background: var(--bs-accent) !important;
+    background-image: none !important;
+    color: #0D090B !important;
+    font-weight: 700 !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+html body:has(> #StoreTemplate) .oS2hPC3gY6k-:hover > span,
+html body #StoreTemplate .oS2hPC3gY6k-:hover > span {
+    background: var(--bs-accent-bright) !important;
+}
+
+/* ==========================================================================
+   Personal Calendar (/personalcalendar/) — exact hashed React containers
+   ========================================================================== */
+html body #StoreTemplate .-eI1hK-YHzA- {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+html body #StoreTemplate .-eI1hK-YHzA- .ag682w7MuHY-,
+html body #StoreTemplate .ag682w7MuHY- {
+    background: rgba(22, 14, 19, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-xl) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html body #StoreTemplate .zc6E7zYwMVQ- {
+    background: rgba(14, 9, 12, 0.85) !important;
+    border-radius: var(--bs-radius-md) !important;
+    overflow: hidden !important;
+}
+
+html body #StoreTemplate .NCPaSb4YV1I- {
+    background: rgba(22, 14, 19, 0.86) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+html body #StoreTemplate .NCPaSb4YV1I-.JYobaVyh158- {
+    background: rgba(34, 20, 28, 0.92) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+html body #StoreTemplate .NCPaSb4YV1I- .TUgCewSfXl0- {
+    background: rgba(14, 9, 12, 0.85) !important;
+}
+
+html body #StoreTemplate .NCPaSb4YV1I-.JYobaVyh158- .TUgCewSfXl0-,
+html body #StoreTemplate .NCPaSb4YV1I- .I9hYgy79VM8- {
+    background: var(--bs-accent) !important;
+    color: #0D090B !important;
+}
+
+html body #StoreTemplate .tWdu3iqQbcE- {
+    background: rgba(20, 13, 18, 0.96) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html body #StoreTemplate .tWdu3iqQbcE- .XYegsy7Crd8- {
     background: transparent !important;
 }
 
-/* Points Shop & News Hub inner canvas cleanup */
-#application_root > div {
-    background-color: transparent !important;
-    background-image: none !important;
-}
-
-/* Calendar & Charts containers / left sidebar */
-#StoreTemplate .Panel:has(> a[href*="/charts/"]),
-#StoreTemplate nav,
-#StoreTemplate aside {
+/* ==========================================================================
+   Charts (/charts/) — exact hashed React containers
+   ========================================================================== */
+html body #StoreTemplate .WmPj-p5wegE-,
+html body #StoreTemplate .-IN79XL9SlI- {
     background: rgba(18, 12, 16, 0.88) !important;
     background-image: none !important;
-    border-color: var(--bs-border) !important;
+    border-right: 1px solid var(--bs-border) !important;
+    backdrop-filter: blur(12px) !important;
 }
 
-/* Points Shop (/points/shop/) & News Hub (/news/) */
+html body #StoreTemplate .VGRHH1W2CEA- {
+    border-top-color: var(--bs-border) !important;
+    color: var(--bs-fg-subtle) !important;
+}
+
+html body #StoreTemplate .yY5kIMMmcbU- {
+    background: var(--bs-accent-soft) !important;
+    box-shadow: inset 3px 0 0 var(--bs-accent) !important;
+    color: var(--bs-accent-bright) !important;
+}
+
+html body #StoreTemplate .eyc4VnVmsCc- {
+    background: rgba(22, 14, 19, 0.86) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+html body #StoreTemplate .tYHZXmg84-w- {
+    color: var(--bs-accent-bright) !important;
+}
+
+html body #StoreTemplate .qYQ2UjV4jLQ-,
+html body #StoreTemplate .CYLNhM6Qimg-,
+html body #StoreTemplate .wMSM40DBIDM-,
+html body #StoreTemplate .tynMzW2BivY- {
+    background: rgba(22, 14, 19, 0.86) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+html body #StoreTemplate .qYQ2UjV4jLQ-:hover {
+    background: rgba(32, 20, 27, 0.94) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+/* ==========================================================================
+   Points Shop (/points/shop/ — body.v6.rewards)
+   ========================================================================== */
+html body.v6.rewards,
+html body.v6.rewards .responsive_page_content,
+html body.v6.rewards .responsive_page_template_content,
+html body.v6.rewards #application_root {
+    background-color: var(--bs-bg-base) !important;
+    background-image:
+        radial-gradient(90% 50% at 50% 0%, rgb(from var(--bs-accent) r g b / 0.14), transparent 65%),
+        linear-gradient(180deg, #100A0E 0%, #0A0709 60%, #070507 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Desaturate & dim Steam's blue patterned hero backdrop */
+html body.v6.rewards .uLWIA8kG0mY-,
+html body.v6.rewards .Ht7CUrf-u9Y- {
+    filter: grayscale(1) brightness(0.32) !important;
+    opacity: 0.20 !important;
+}
+
+/* Points Shop left sticky sidebar (.d7He2hxHNDQ-) */
+html body.v6.rewards .d7He2hxHNDQ- {
+    background: rgba(20, 13, 18, 0.90) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+html body.v6.rewards .d7He2hxHNDQ- .g8SidT3etnQ- {
+    border-top-color: var(--bs-border) !important;
+}
+
+/* Sidebar category headings (ИЗБРАННОЕ, ИНТЕРФЕЙС, ПРОФИЛЬ, ЧАТ) */
+html body.v6.rewards .iC89KZRmD3g- {
+    color: var(--bs-accent-bright) !important;
+}
+
+html body.v6.rewards .FiYqYZBSUy8-:hover {
+    background: linear-gradient(90deg, var(--bs-accent-soft) 0%, transparent 100%) !important;
+    color: var(--bs-fg) !important;
+}
+
+html body.v6.rewards .FiYqYZBSUy8-.sas-eCiyqL4- {
+    color: var(--bs-accent-bright) !important;
+    font-weight: 600 !important;
+}
+
+/* Seasonal Sale banner & section containers (.zUSOplRwSbY-, .j498-YNwhz0-, .UKNN-VSVN60-) */
+html body.v6.rewards .zUSOplRwSbY-,
+html body.v6.rewards .j498-YNwhz0-,
+html body.v6.rewards .UKNN-VSVN60- {
+    background: rgba(22, 14, 19, 0.90) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-xl) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+/* Points Shop item cards & bundle cards */
+html body.v6.rewards .YVX5aLJY7O8-,
+html body.v6.rewards .cL3tfa-JDBE-,
+html body.v6.rewards .D8D5fq7YDxI- {
+    background: rgba(24, 15, 21, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    backdrop-filter: blur(10px) !important;
+    transition: border-color 150ms ease, transform 150ms ease;
+}
+
+html body.v6.rewards .YVX5aLJY7O8-:hover,
+html body.v6.rewards .cL3tfa-JDBE-:hover,
+html body.v6.rewards .D8D5fq7YDxI-:hover {
+    border-color: var(--bs-accent-border) !important;
+}
+
+html body.v6.rewards .vKsyY3A5G7E-,
+html body.v6.rewards .xsaI2OSfN2I-,
+html body.v6.rewards .RZcyxDkbcR8-,
+html body.v6.rewards .E0i2crjegSw-,
+html body.v6.rewards .t9waEnxs-OM-,
+html body.v6.rewards .oj0r-ZxcYrM-,
+html body.v6.rewards .K51Gyhb9Sks-,
+html body.v6.rewards ._8D0pAJuBkP8-,
+html body.v6.rewards ._8742080dmH0-,
+html body.v6.rewards ._7-cCKHIoDvI-,
+html body.v6.rewards .HUGDjnrH1Co-,
+html body.v6.rewards .URqvrbsl-ME-,
+html body.v6.rewards .ee0hoEq5Qak- {
+    background-color: rgba(16, 10, 14, 0.92) !important;
+    background-image: none !important;
+}
+
+html body.v6.rewards ._6psFyKVNQmw-,
+html body.v6.rewards .w6UtE24wq8w- {
+    background: linear-gradient(144deg, transparent 55%, var(--bs-accent-soft) 100%) !important;
+}
+
+/* "Посмотреть все" & "Зачем нужны очки" buttons */
+html body.v6.rewards :is(.s9COg8j-tqc-, .AqGaS--D2n0-, .bEVd7Wx0Jzw-, .Kd-PfIlckSg-, .raV2qb7TQDU-, .REqVZcRrVC0-, .XDod8gvy6JQ-, .BXWWPQT2uiE-, .ZfMfCx17FW8-, .kOCvfOWdrec-) {
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg-muted) !important;
+}
+
+html body.v6.rewards ._7JSvJmQTuhw- {
+    color: var(--bs-accent-bright) !important;
+    border-color: var(--bs-accent-border) !important;
+    background: var(--bs-accent-soft) !important;
+}
+
+html body.v6.rewards .T5b2NUonuC8-,
+html body.v6.rewards .Q7z0VMP-i2w- {
+    background: linear-gradient(130deg, var(--bs-fg), var(--bs-accent-bright)) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* ==========================================================================
+   News Hub (/news/ — exact hashed React containers)
+   ========================================================================== */
 html body.events_hub,
 html body.events_hub #application_root,
 #application_root {
@@ -828,18 +1192,89 @@ html body.events_hub #application_root,
     background-attachment: fixed !important;
 }
 
-#application_root nav,
-#application_root aside {
-    background: rgba(18, 12, 16, 0.90) !important;
+/* Clear News Hub opaque dark-blue root & section columns */
+html ._1e3WbBz7-mqMKmK8HnpzFF,
+html ._1e3WbBz7-mqMKmK8HnpzFF ._18npkDI3gKg9S7EeTFOj-2,
+html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._3FpvGiwJqnukNOcrsKd_sN,
+html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._3FpvGiwJqnukNOcrsKd_sN._1U2BW9tpHKOVi_TG0XvjT {
+    background: transparent !important;
     background-image: none !important;
-    border-right: 1px solid var(--bs-border) !important;
 }
 
-#application_root [class*="EventRow"],
-#application_root [class*="Upcoming"],
-#application_root [class*="RewardItem"],
-#application_root [class*="SectionContainer"] {
-    background: rgba(22, 14, 19, 0.86) !important;
-    border-color: var(--bs-border) !important;
+/* News Hub left sidebar (._15YLDKm80opUF5Tivo7UK-) */
+html ._1e3WbBz7-mqMKmK8HnpzFF ._15YLDKm80opUF5Tivo7UK- {
+    background: rgba(18, 12, 16, 0.92) !important;
+    background-image: none !important;
+    border-right: 1px solid var(--bs-border) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+html ._15YLDKm80opUF5Tivo7UK- ._1ZO60tnVO9UhZWFk1zLM4r svg path {
+    fill: var(--bs-accent) !important;
+}
+
+/* Active menu item ("НОВОСТИ") -> accent instead of bright cyan */
+html ._3U5MYaJE0i8UYZ_pUzyNk7 ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio,
+html ._3U5MYaJE0i8UYZ_pUzyNk7 a:hover ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio {
+    background: var(--bs-accent-soft) !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: inset 3px 0 0 var(--bs-accent) !important;
+}
+
+html ._3U5MYaJE0i8UYZ_pUzyNk7 ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio :is(._11O61s8Pr7CrLbKxzm9VMK, ._3_CIMpiaZYsgSD9rEIImZh) {
+    color: var(--bs-accent-bright) !important;
+}
+
+html ._3U5MYaJE0i8UYZ_pUzyNk7 ._1n4vpyqKJYF8lc1kW9fr8- ._1HQl8PnDDWs3V4bob4bBNk {
+    background: var(--bs-accent-soft) !important;
+    color: var(--bs-accent-bright) !important;
+    border-radius: var(--bs-radius-full) !important;
+}
+
+html ._15YLDKm80opUF5Tivo7UK- ._1nf0vlWuKk9Qn7ncHC5uhq ._1zyVyzldzUj085oNa8Y0r1 {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+/* Sticky section headers ("СКОРО", "СЕГОДНЯ") */
+html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._398u23KF15gxmeH741ZSyL._3j2deAP85R6gftsIWiHe7n {
+    background: linear-gradient(180deg, rgba(16, 10, 14, 0.92) 0%, rgba(16, 10, 14, 0.72) 75%, transparent 100%) !important;
+}
+
+html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._398u23KF15gxmeH741ZSyL._3j2deAP85R6gftsIWiHe7n .bcTEUtZM5us_nPhh-83J9 {
+    border-top-color: var(--bs-border) !important;
+}
+
+/* News Hub event cards (._1E3Anhs34BXsWWWqH4RNPL ._3xvUZtQ1j-pu-l2xy-lFAq) */
+html ._1E3Anhs34BXsWWWqH4RNPL ._3xvUZtQ1j-pu-l2xy-lFAq,
+html .HorizontalTileCtn ._1E3Anhs34BXsWWWqH4RNPL ._3xvUZtQ1j-pu-l2xy-lFAq,
+html .HorizontalTileCtn ._1E3Anhs34BXsWWWqH4RNPL:not(:last-child) ._3xvUZtQ1j-pu-l2xy-lFAq {
+    background: rgba(22, 14, 19, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
     border-radius: var(--bs-radius-lg) !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+    overflow: hidden !important;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+html ._1E3Anhs34BXsWWWqH4RNPL._1E3Anhs34BXsWWWqH4RNPL a:hover ._3xvUZtQ1j-pu-l2xy-lFAq._3xvUZtQ1j-pu-l2xy-lFAq {
+    background: rgba(32, 20, 27, 0.94) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+/* News Hub upcoming dates & notification bells -> accent */
+html ._1E3Anhs34BXsWWWqH4RNPL .sUBHF-Qdb_RUPYOBkgO1a ._2xdhMrjKEposPfgPK9UPe- {
+    color: var(--bs-accent-bright) !important;
+}
+
+html ._1E3Anhs34BXsWWWqH4RNPL .RemindMeWidget :is(svg, svg *) {
+    fill: var(--bs-accent-bright) !important;
+}
+
+html ._1e3WbBz7-mqMKmK8HnpzFF .HorizontalTileCtn > .Panel {
+    gap: 12px !important;
 }
