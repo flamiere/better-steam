@@ -151,33 +151,97 @@ html .AppDetailsSectionContainer .Highlight.HighlightDiv.AllAchieved {
     border-color: var(--bs-accent-border) !important;
 }
 
-/* Achievement progress bars (Game Page & Achievements Modal — Dec 2026 hashes) */
+/* Achievement progress bars (Game Page, PlayBar & Achievements Overlay) */
+html .AchievementProgressContainer,
+html .PlayBar .GameStat.MiniAchievements .AchievementProgressRow .DetailsProgressContainer {
+    position: relative;
+    overflow: hidden;
+    border-radius: 999px !important;
+    background: rgba(255, 224, 236, 0.10) !important;
+}
+
+html .AchievementProgressContainer .AchievementProgress,
+html .PlayBar .GameStat.MiniAchievements .AchievementProgressRow .DetailsProgressContainer .DetailsProgressBar,
 html .SdxWUK9cfZk- .HdqP7qEXraE-,
 html .c2dzdtaljQE- .KFHFZmukExc-,
 html .yCtwtIUucoU- .iKe7UnJzQRA-,
 html ._0ts4QogDehI- ._2MDykoKQP40- .N2UoUFy7B7M- ._74yTpeleScY-,
-html .ProgressBarContainer .ProgressBarFill,
-html .AchievementProgressBar .Progress {
+html .AchievementsPageContainer .ProgressBar .Percent.Percent {
     background: linear-gradient(90deg, var(--bs-accent), var(--bs-accent-alt)) !important;
     background-color: var(--bs-accent) !important;
     box-shadow: 0 0 12px var(--bs-accent-glow) !important;
     border-radius: 999px !important;
 }
 
-/* Achievements modal/overlay cards & group accordion header */
-html .AchievementsModal .Header,
-html .AchievementsPage .Header,
-html .AchievementGroupHeader,
-html .SectionHeaderContainer {
-    background: linear-gradient(135deg, var(--bs-accent-tint), rgba(20, 14, 18, 0.90)) !important;
-    border: 1px solid var(--bs-accent-border) !important;
-    border-radius: var(--bs-radius-md) !important;
+/* Full Achievements Overlay (.AchievementsOverlayContainer > .AchievementsPageContainer) */
+html .AchievementsOverlayContainer,
+html .AchievementsPageContainer {
+    --gpColor-Blue: var(--bs-accent) !important;
+    --gpColor-BlueHi: var(--bs-accent-bright) !important;
+    --color-progress-bar-foreground: var(--bs-accent) !important;
 }
 
-html .AchievementsModal .AchievementRow,
-html .AchievementsPage .AchievementRow {
-    border-radius: var(--bs-radius-md) !important;
-    border-bottom: 1px solid var(--bs-border) !important;
+html .AchievementsOverlayContainer .AchievementsPageContainer > .GamepadPage {
+    overflow: hidden !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    border-radius: var(--bs-radius-xl) !important;
+    background: rgba(16, 11, 14, 0.94) !important;
+    background-image: linear-gradient(180deg, rgb(from var(--bs-accent) r g b / 0.10), rgba(14, 9, 12, 0.96) 240px) !important;
+    box-shadow: var(--bs-shadow-float), 0 0 32px rgba(0, 0, 0, 0.75) !important;
+}
+
+html .AchievementsPageContainer .Background .Blur {
+    background: linear-gradient(to bottom, transparent, rgba(16, 11, 14, 0.96)) !important;
+}
+
+html .AchievementsPageContainer :is(.Page.ScrollPanel, .AchievementList) {
+    background: transparent !important;
+}
+
+html .AchievementsPageContainer .StatsBlock {
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    background: rgba(24, 16, 21, 0.84) !important;
+}
+
+html .AchievementsPageContainer .ProgressBar.ProgressBar {
+    background: rgba(255, 224, 236, 0.10) !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+}
+
+html .AchievementsPageContainer .Tab.Selected.Selected {
+    background-color: var(--bs-accent-soft) !important;
+    box-shadow: inset 0 0 0 1px var(--bs-accent-border) !important;
+    color: var(--bs-accent-bright) !important;
+}
+
+html .AchievementsPageContainer .AchievementList .AchievementListItemBase,
+html .AchievementsPageContainer .AchievementList .GlobalAchievementListItem {
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+    background: rgba(24, 16, 21, 0.72) !important;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+html .AchievementsPageContainer .AchievementList .AchievementListItemBase:hover {
+    border-color: var(--bs-accent-border) !important;
+    background: rgba(34, 22, 29, 0.86) !important;
+}
+
+html .AchievementsPageContainer .GlobalAchievementListItem .Content .ProgressFill {
+    background-color: var(--bs-accent-tint) !important;
+}
+
+html .AchievementsOverlayContainer .AchievementsPageContainer > .CloseButton {
+    border: 1px solid var(--bs-border-hover) !important;
+    background: rgba(24, 16, 21, 0.92) !important;
+    box-shadow: var(--bs-shadow-float) !important;
+}
+
+html .AchievementsOverlayContainer .AchievementsPageContainer > .CloseButton:hover {
+    border-color: var(--bs-accent-border) !important;
+    background: var(--bs-accent-soft) !important;
 }
 
 html .ActivityFeedContainer .PartnerEvent,
