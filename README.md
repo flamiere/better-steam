@@ -12,10 +12,10 @@
 
 - **Frosted-Glass 16:9 Wallpaper Everywhere** — Subtle frosted-glass blur (`6px` default), icy micro-grain veil, and translucent surfaces across Library, Game Pages, Downloads, Settings, Friends & Chat, Popups, Toasts, Login, and Store/Community.
 - **1-Click Wallpaper Hot-Swap + Auto-Accent Extraction** — Swap to any image from disk via the top bar **«Фон»** button or the Dynamic Island. Stored in IndexedDB, synced live across all Steam windows via `BroadcastChannel`, with a Canvas HSL vibrancy analyzer that automatically extracts matching accent colors (falling back to **Rose Ash** `#F07FAE`).
-- **Floating Capsule Header (Variant A)** — Custom gothic crest + `Better Steam` wordmark, centered frosted glass navigation pill with an animated sliding active indicator, quick wallpaper hot-swap button, and optional hidden wallet balance.
+- **Floating Capsule Header (Variant A)** — Custom gothic crest + `Better Steam` wordmark, centered frosted glass navigation pill, quick wallpaper hot-swap button, and wallet balance in its standard header spot protected by a **frosted blur + animated snow spoiler** until hovered.
 - **Persistent Library Sidebar** — Keep your game list visible while browsing the Store and Community tabs (toggleable in Millennium settings).
 - **Asymmetric Dual-Spark Cover Borders** — Two glowing accent sparks race asymmetrically around game cover borders on hover (pure GPU `@property` conic-gradient animation).
-- **Interactive Dynamic Island** — Compact bottom-center frosted pill displaying live download progress (with mini progress strip) or your currently running game. Click to expand for detailed download status, quick jumps to Downloads, Friends, Add Game, Wallpaper Hot-Swap, Reset, and a live blur slider.
+- **Interactive Dynamic Island (Visible on Every Tab)** — Compact bottom-center frosted pill visible across Library, Store, Community, Profile, and Workshop, displaying live download progress (with mini progress strip) or your currently running game. Click to expand for detailed download status, quick jumps to Downloads, Friends, Add Game, Wallpaper Hot-Swap, Reset, and a live blur slider.
 - **Gothic × Modern Typography** — **Grenze Gotisch** (Latin & logo) seamlessly paired with **Cormorant Unicase** (Cyrillic headings), **Inter** (UI body), and **Geist Mono** (numbers, percentages, dates).
 - **High-Contrast Game Pages** — Denser frosted glass cards for crisp readability paired with a sleek glass **Play** button featuring a glowing accent rim.
 
@@ -51,7 +51,7 @@
 | **Bottom bar** | Layout | `Dynamic Island` (default) or `Classic glass` bar |
 | **Always show library sidebar** | Layout | Keep library game list visible on Store & Community tabs |
 | **What's New shelf** | Layout | Show or hide the What's New shelf |
-| **Wallet balance** | Layout | Hide (default) or show wallet balance in the top bar |
+| **Wallet balance** | Layout | `Blur + Snow` spoiler until hovered (default), `Always clear`, or `Hide` |
 
 ---
 

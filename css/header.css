@@ -241,13 +241,13 @@ html .SuperNav svg.Arrow.Disabled {
     opacity: 0.35;
 }
 
-/* Right-side header controls */
-html .TitleBarControls,
-html .TitleBarControls * {
+/* Right-side header controls (readable + Dec 2026 hashes) */
+html :is(.TitleBarControls, .lTKivHuJlDM-),
+html :is(.TitleBarControls, .lTKivHuJlDM-) * {
     -webkit-app-region: no-drag !important;
 }
 
-html .TitleBarControls :is(.Button, .AccountMenu) {
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.Button, .AccountMenu, .VqBHOVNze5M-) {
     border-radius: var(--bs-radius-md) !important;
     background-color: rgba(255, 224, 236, 0.06) !important;
     box-shadow: inset 0 0 0 1px var(--bs-border) !important;
@@ -255,15 +255,105 @@ html .TitleBarControls :is(.Button, .AccountMenu) {
     transition: background-color 150ms ease, box-shadow 150ms ease;
 }
 
-html .TitleBarControls :is(.Button, .AccountMenu):hover {
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.Button, .AccountMenu, .VqBHOVNze5M-):hover {
     background-color: rgba(255, 224, 236, 0.13) !important;
     box-shadow: inset 0 0 0 1px var(--bs-border-hover) !important;
 }
 
-html .TitleBarControls .AccountMenu .avatarHolder img.avatar {
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) .avatarHolder img.avatar {
     border-radius: 6px;
     border-color: var(--bs-accent-border);
     box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Wallet Balance in its standard header spot — Frosted Blur + Animated Snow
+   Spoiler until hovered! (Reveals smoothly on hover over AccountMenu/balance)
+   -------------------------------------------------------------------------- */
+@keyframes bs-wallet-snow-a {
+    from { background-position: 0px 0px; }
+    to   { background-position: 44px 22px; }
+}
+
+@keyframes bs-wallet-snow-b {
+    0%   { background-position: 52px 0px; opacity: 0.72; }
+    50%  { opacity: 1; }
+    100% { background-position: 0px 24px; opacity: 0.78; }
+}
+
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-) {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin-inline-start: 5px !important;
+    padding: 1px 7px !important;
+    border-radius: var(--bs-radius-pill) !important;
+    background: rgba(255, 224, 236, 0.06) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 224, 236, 0.11) !important;
+    font-family: var(--bs-font-mono) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    overflow: hidden !important;
+    color: transparent !important;
+    text-shadow:
+        0 0 6.5px rgba(255, 242, 247, 0.88),
+        0 0 12px var(--bs-accent-glow) !important;
+    transition:
+        color 220ms var(--bs-ease),
+        text-shadow 220ms var(--bs-ease),
+        background-color 200ms ease,
+        box-shadow 200ms ease !important;
+}
+
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-) * {
+    color: inherit !important;
+    text-shadow: inherit !important;
+}
+
+/* Dual-layer crisp animated snow spoiler particles floating over blurred balance */
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-)::before,
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    transition: opacity 220ms var(--bs-ease), transform 260ms var(--bs-ease);
+}
+
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cg fill='%23FFF5FA'%3E%3Ccircle cx='4' cy='5' r='0.95' opacity='0.9'/%3E%3Ccircle cx='12' cy='15' r='0.75' opacity='0.7'/%3E%3Ccircle cx='19' cy='4' r='1.1' opacity='0.95'/%3E%3Ccircle cx='26' cy='12' r='0.8' opacity='0.75'/%3E%3Ccircle cx='33' cy='6' r='1.0' opacity='0.85'/%3E%3Ccircle cx='40' cy='17' r='0.9' opacity='0.8'/%3E%3Ccircle cx='8' cy='19' r='0.85' opacity='0.75'/%3E%3Ccircle cx='23' cy='19' r='1.05' opacity='0.9'/%3E%3Ccircle cx='36' cy='13' r='0.7' opacity='0.65'/%3E%3Ccircle cx='15' cy='9' r='0.85' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 44px 22px;
+    background-repeat: repeat;
+    opacity: 0.92;
+    animation: bs-wallet-snow-a 3.1s linear infinite;
+}
+
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24' viewBox='0 0 52 24'%3E%3Cg fill='%23FFD6E7'%3E%3Ccircle cx='7' cy='11' r='1.2' opacity='0.95'/%3E%3Ccircle cx='18' cy='18' r='0.9' opacity='0.75'/%3E%3Ccircle cx='29' cy='7' r='1.25' opacity='0.9'/%3E%3Ccircle cx='41' cy='15' r='1.05' opacity='0.85'/%3E%3Ccircle cx='48' cy='5' r='0.95' opacity='0.8'/%3E%3Ccircle cx='13' cy='4' r='0.8' opacity='0.7'/%3E%3Ccircle cx='35' cy='20' r='1.1' opacity='0.85'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 52px 24px;
+    background-repeat: repeat;
+    filter: drop-shadow(0 0 2px rgba(255, 240, 247, 0.8));
+    opacity: 0.88;
+    animation: bs-wallet-snow-b 2.5s linear infinite;
+}
+
+/* Reveal crisp balance & melt snow smoothly on hover / keyboard focus */
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-):is(:hover, :focus-visible) :is(.WalletBalance, ._36OzmTZ5Kwo-),
+html :is(.TitleBarControls, .lTKivHuJlDM-) .tool-tip-source:is(:hover, :focus-visible) :is(.WalletBalance, ._36OzmTZ5Kwo-) {
+    color: var(--bs-accent-bright) !important;
+    text-shadow: 0 0 10px rgb(from var(--bs-accent) r g b / 0.24) !important;
+    background: var(--bs-accent-tint) !important;
+    box-shadow: inset 0 0 0 1px var(--bs-accent-border) !important;
+}
+
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-):is(:hover, :focus-visible) :is(.WalletBalance, ._36OzmTZ5Kwo-)::before,
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-):is(:hover, :focus-visible) :is(.WalletBalance, ._36OzmTZ5Kwo-)::after,
+html :is(.TitleBarControls, .lTKivHuJlDM-) .tool-tip-source:is(:hover, :focus-visible) :is(.WalletBalance, ._36OzmTZ5Kwo-)::before,
+html :is(.TitleBarControls, .lTKivHuJlDM-) .tool-tip-source:is(:hover, :focus-visible) :is(.WalletBalance, ._36OzmTZ5Kwo-)::after {
+    opacity: 0 !important;
+    transform: scale(1.08);
 }
 
 /* Quick Hot-Swap Wallpaper button injected into TitleBarControls */

@@ -3,13 +3,19 @@
     display: none !important;
 }
 
-html.bs-island-active .OuterFrame > .BottomBarContainer {
+html.bs-island-active :is(.OuterFrame, .WNvEFTxTLLs-) > :is(.BottomBarContainer, .DzHIT5Uwdts-),
+html.bs-island-active.bs-island-expanded :is(.OuterFrame, .WNvEFTxTLLs-) > :is(.BottomBarContainer, .DzHIT5Uwdts-) {
     position: relative !important;
     height: auto !important;
     pointer-events: auto !important;
 }
 
-html.bs-island-active .BottomBarContainer > .BottomBar {
+html.bs-island-active :is(.BottomBarContainer, .DzHIT5Uwdts-) > :is(.BottomBar, ._--1xTZwIX4E-) {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
     opacity: 1 !important;
     pointer-events: auto !important;
     height: 40px !important;

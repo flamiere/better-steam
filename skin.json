@@ -116,14 +116,17 @@
             }
         },
         "Wallet balance": {
-            "description": "Hide wallet balance in the top bar for privacy.",
+            "description": "Show wallet balance in its standard header spot blurred with snow particles until hovered (Blur + Snow), always clear, or hidden.",
             "tab": "Layout",
-            "default": "Hide",
+            "default": "Blur + Snow",
             "values": {
+                "Blur + Snow": {},
+                "Always clear": {
+                    "TargetCss": { "affects": [".*"], "src": "options/wallet-clear.css" }
+                },
                 "Hide": {
                     "TargetCss": { "affects": ["^(Steam|Steam Games List)$"], "src": "options/hide-wallet.css" }
-                },
-                "Show": {}
+                }
             }
         }
     },

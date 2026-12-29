@@ -196,11 +196,20 @@
         });
     }
 
+    let isPickingWallpaper = false;
+
     function openWallpaperPicker() {
+        isPickingWallpaper = true;
+        const clearGuard = () => {
+            setTimeout(() => { isPickingWallpaper = false; }, 600);
+        };
         const input = document.createElement("input");
         input.type = "file";
         input.accept = "image/png,image/jpeg,image/webp,image/gif,image/avif";
+        input.addEventListener("cancel", clearGuard, { once: true });
+        window.addEventListener("focus", clearGuard, { once: true });
         input.onchange = () => {
+            clearGuard();
             const file = input.files?.[0];
             if (!file) return;
             const reader = new FileReader();
@@ -262,7 +271,7 @@
     // Top Bar Quick Hot-Swap Button
     // ----------------------------------------------------------------------
     function setupTopBarSwapButton() {
-        const controls = document.querySelector(".TitleBarControls");
+        const controls = document.querySelector(".TitleBarControls, .lTKivHuJlDM-");
         if (!controls || document.getElementById("bs-bg-swap-btn")) return Boolean(controls);
 
         const btn = document.createElement("button");
@@ -363,6 +372,7 @@
         const toggleExpand = force => {
             const next = typeof force === "boolean" ? force : !island.classList.contains("is-expanded");
             island.classList.toggle("is-expanded", next);
+            document.documentElement.classList.toggle("bs-island-expanded", next);
             pill.setAttribute("aria-expanded", String(next));
         };
 
@@ -371,8 +381,24 @@
             toggleExpand();
         });
 
+        pill.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleExpand();
+            } else if (e.key === "Escape") {
+                toggleExpand(false);
+            }
+        });
+
         document.addEventListener("click", e => {
             if (!island.contains(e.target) && island.classList.contains("is-expanded")) {
+                toggleExpand(false);
+            }
+        });
+
+        // Collapse expanded island cleanly if user clicks inside the native Store/Community BrowserView
+        window.addEventListener("blur", () => {
+            if (!isPickingWallpaper && island.classList.contains("is-expanded")) {
                 toggleExpand(false);
             }
         });
@@ -393,23 +419,25 @@
             channel?.postMessage({ type: "blur-update", blur: `${v}px` });
         });
 
-        // Action handlers delegating cleanly to Steam's native controls
+        // Action handlers delegating cleanly to Steam's native controls (readable + Dec 2026 hashes + steam:// fallback)
         island.addEventListener("click", e => {
             const btn = e.target.closest("[data-act]");
             if (!btn) return;
             const act = btn.dataset.act;
             if (act === "downloads") {
-                const target = document.querySelector(".BottomBar .DownloadStatus .DownloadStatusContent")
-                    || document.querySelector(".BottomBar .DownloadStatus");
-                target?.click();
+                const target = document.querySelector(".BottomBar .DownloadStatus .DownloadStatusContent, ._--1xTZwIX4E- .kQa4r1iuV-g-, .BottomBar .DownloadStatus, ._--1xTZwIX4E- .sefPSwJDinI-");
+                if (target) target.click();
+                else window.location.href = "steam://open/downloads";
                 toggleExpand(false);
             } else if (act === "friends") {
-                const target = document.querySelector(".BottomBar .FriendsButton");
-                target?.click();
+                const target = document.querySelector(".BottomBar .FriendsButton, ._--1xTZwIX4E- .h6ztqgqtW-M-");
+                if (target) target.click();
+                else window.location.href = "steam://open/friends";
                 toggleExpand(false);
             } else if (act === "addgame") {
-                const target = document.querySelector(".BottomBar .AddGameButton");
-                target?.click();
+                const target = document.querySelector(".BottomBar .AddGameButton, ._--1xTZwIX4E- .HlivdmRReCw-");
+                if (target) target.click();
+                else window.location.href = "steam://open/addnonsteamgame";
                 toggleExpand(false);
             } else if (act === "swapbg") {
                 openWallpaperPicker();
@@ -418,12 +446,12 @@
             }
         });
 
-        // Live Steam state monitor (Downloads -> Running Game -> Idle)
+        // Live Steam state monitor (Downloads -> Running Game -> Idle; readable + Dec 2026 hashes)
         const pollState = () => {
-            const dlDetailed = document.querySelector(".BottomBar .DownloadStatus .DetailedDownloadProgress");
+            const dlDetailed = document.querySelector(".BottomBar .DownloadStatus .DetailedDownloadProgress, ._--1xTZwIX4E- .sefPSwJDinI- .QrVkgXNtTlA-");
             if (dlDetailed) {
-                const statusText = dlDetailed.querySelector(".StatusLine .Status:not(.Percentage)")?.textContent?.trim() || "Загрузка...";
-                const pctText = dlDetailed.querySelector(".StatusLine .Status.Percentage")?.textContent?.trim() || "";
+                const statusText = dlDetailed.querySelector(".StatusLine .Status:not(.Percentage), .YSD4b7y6ZCc-:not(.FlX-tslhafk-)")?.textContent?.trim() || "Загрузка...";
+                const pctText = dlDetailed.querySelector(".StatusLine .Status.Percentage, .FlX-tslhafk-")?.textContent?.trim() || "";
                 const pctNum = parseFloat(pctText.replace(",", ".").replace("%", "")) || 0;
 
                 island.dataset.mode = "downloading";
@@ -452,7 +480,7 @@
                 return;
             }
 
-            const queueText = document.querySelector(".BottomBar .DownloadStatus .Queue")?.textContent?.trim();
+            const queueText = document.querySelector(".BottomBar .DownloadStatus .Queue, ._--1xTZwIX4E- .sefPSwJDinI- .KzxmdBLQwa0-")?.textContent?.trim();
             island.dataset.mode = "idle";
             titleEl.textContent = "Better Steam";
             metaEl.textContent = queueText || "Остров";

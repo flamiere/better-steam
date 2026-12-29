@@ -36,6 +36,32 @@
     --color-greyneutral-11: var(--bs-fg-muted);
     --color-greyneutral-12: var(--bs-ink);
 
+    --color-slate-1: #070507;
+    --color-slate-2: #0C080B;
+    --color-slate-3: #140E12;
+    --color-slate-4: #1D151A;
+    --color-slate-5: #261C22;
+    --color-slate-6: #30242B;
+    --color-slate-7: #3B2D35;
+    --color-slate-8: #4A3943;
+    --color-slate-9: #5C4954;
+    --color-slate-10: var(--bs-fg-subtle);
+    --color-slate-11: var(--bs-fg-muted);
+    --color-slate-12: var(--bs-ink);
+
+    --color-dull-1: #070507;
+    --color-dull-2: #0C080B;
+    --color-dull-3: #140E12;
+    --color-dull-4: #1D151A;
+    --color-dull-5: #261C22;
+    --color-dull-6: #30242B;
+    --color-dull-7: #3B2D35;
+    --color-dull-8: #4A3943;
+    --color-dull-9: #5C4954;
+    --color-dull-10: var(--bs-fg-subtle);
+    --color-dull-11: var(--bs-fg-muted);
+    --color-dull-12: var(--bs-ink);
+
     --color-blue-1: #180E14;
     --color-blue-2: #20121B;
     --color-blue-3: #2A1622;
@@ -109,7 +135,24 @@
     --bs-dur-slow: 420ms;
 }
 
-/* Override Steam's [data-accent-color] scope used by Dec 2026 Achievements modal */
+/* Override Steam's [data-accent-color] & [data-dull-color] scopes used by Dec 2026 modals & SSR */
+html [data-dull-color],
+html [data-dull-color="slate"],
+html [data-dull-color="greyneutral"] {
+    --color-dull-1: #070507 !important;
+    --color-dull-2: #0C080B !important;
+    --color-dull-3: #140E12 !important;
+    --color-dull-4: #1D151A !important;
+    --color-dull-5: #261C22 !important;
+    --color-dull-6: #30242B !important;
+    --color-dull-7: #3B2D35 !important;
+    --color-dull-8: #4A3943 !important;
+    --color-dull-9: #5C4954 !important;
+    --color-dull-10: var(--bs-fg-subtle) !important;
+    --color-dull-11: var(--bs-fg-muted) !important;
+    --color-dull-12: var(--bs-ink) !important;
+}
+
 html [data-accent-color],
 html [data-accent-color="blue"] {
     --color-accent-1: #180E14 !important;

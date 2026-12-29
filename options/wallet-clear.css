@@ -1,0 +1,12 @@
+/* Always show wallet balance clearly without blur or snow spoiler */
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-),
+html :is(.AccountMenuPopup, .FmcppMZdOcg-) :is(.LogoutButton, .D2uFEpx2-Y4-) :is(.WalletBalance, ._36OzmTZ5Kwo-) {
+    color: var(--bs-accent-bright) !important;
+    text-shadow: none !important;
+}
+
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-)::before,
+html :is(.TitleBarControls, .lTKivHuJlDM-) :is(.AccountMenu, .VqBHOVNze5M-) :is(.WalletBalance, ._36OzmTZ5Kwo-)::after,
+html :is(.AccountMenuPopup, .FmcppMZdOcg-) :is(.LogoutButton, .D2uFEpx2-Y4-) :is(.WalletBalance, ._36OzmTZ5Kwo-)::after {
+    display: none !important;
+}

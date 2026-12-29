@@ -82,11 +82,14 @@ html:root {
     --footer-bg-color: rgba(14, 10, 13, 0.90);
 }
 
-/* Seasonal sale & Store v6/v7 body-level variable overrides (beats .seasonal_sale blue!) */
+/* Seasonal sale & Store v6/v7/#StoreTemplate/#application_root body-level variable overrides */
+:root body,
 :root body.v6,
 :root body.v6.seasonal_sale,
 :root body.v7,
-:root body.v7.seasonal_sale {
+:root body.v7.seasonal_sale,
+:root body:has(> #StoreTemplate),
+:root body:has(> #application_root) {
     --light-fg: var(--bs-ink) !important;
     --midlight-fg: var(--bs-fg-muted) !important;
     --dimlight-fg: var(--bs-fg-subtle) !important;
@@ -735,6 +738,66 @@ a:hover {
    -------------------------------------------------------------------------- */
 
 /* Discovery Queue (/explore/) */
+html body.v6.explore .page_header_ctn {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+html body.v6.explore .discovery_queue .dq_item {
+    border-radius: var(--bs-radius-lg) !important;
+    overflow: hidden !important;
+    box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html body.v6.explore .discovery_queue .dq_item_overlay {
+    background-color: rgba(12, 8, 11, 0.52) !important;
+}
+
+/* Replace Steam's mustard/gold arrow PNG on /explore/ with a sleek Rose Ash capsule */
+html body.v6.explore a.discovery_queue_overlay .discovery_queue_overlay_bg {
+    width: fit-content !important;
+    height: auto !important;
+    border-radius: var(--bs-radius-pill) !important;
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    border: 1px solid rgba(255, 242, 247, 0.25) !important;
+    box-shadow: 0 10px 28px var(--bs-accent-glow) !important;
+    transition: transform 180ms var(--bs-ease), box-shadow 200ms ease !important;
+}
+
+html body.v6.explore a.discovery_queue_overlay .discovery_queue_overlay_bg::before {
+    content: none !important;
+    display: none !important;
+}
+
+html body.v6.explore a.discovery_queue_overlay:hover .discovery_queue_overlay_bg {
+    transform: translateY(-2px) scale(1.01) !important;
+    box-shadow: 0 14px 34px var(--bs-accent-glow) !important;
+}
+
+html body.v6.explore .discovery_queue_overlay_message {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    height: auto !important;
+    padding: 13px 26px !important;
+    color: var(--bs-on-accent) !important;
+    font-family: var(--bs-font-ui) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+html body.v6.explore .discovery_queue_overlay_message::after {
+    content: "→";
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 180ms var(--bs-ease);
+}
+
+html body.v6.explore a.discovery_queue_overlay:hover .discovery_queue_overlay_message::after {
+    transform: translateX(4px);
+}
+
 html body.v6.explore .discovery_queue_customize_ctn,
 html body.v6.explore .responsive_explore_activity .explore_rightcol_box {
     background: var(--bs-glass-dense) !important;
@@ -742,6 +805,11 @@ html body.v6.explore .responsive_explore_activity .explore_rightcol_box {
     border: 1px solid var(--bs-border) !important;
     border-radius: var(--bs-radius-lg) !important;
     box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html body.v6.explore .explore_rightcol_count {
+    font-family: var(--bs-font-mono) !important;
+    color: var(--bs-ink) !important;
 }
 
 html body.v6.explore .discovery_queue .begin_exploring {
@@ -764,7 +832,7 @@ html body.v6.explore .dq_faq h3 {
 }
 
 /* ==========================================================================
-   Modern React Store Engine (#StoreTemplate: Wishlist, Calendar, Charts)
+   Modern React Store Engine (#StoreTemplate: Wishlist, Calendar, Charts, Cart)
    ========================================================================== */
 html body:has(> #StoreTemplate),
 #StoreTemplate {
@@ -833,32 +901,83 @@ html body #StoreTemplate a.S-0da5Ll-j0-.mNGHDmmBgX8- {
     background: var(--bs-accent-soft) !important;
 }
 
-/* Popovers & Dropdowns on #StoreTemplate */
+/* Popovers, Tooltips, Cart badge & Footer on #StoreTemplate */
 html body:has(> #StoreTemplate) .h2hJmhz41JY-,
-html body #StoreTemplate .h2hJmhz41JY- {
+html body #StoreTemplate .h2hJmhz41JY-,
+html body:has(> #StoreTemplate) .m0FGLQCyzgQ- .oQJ4ZJN3E6g-,
+html body #StoreTemplate .m0FGLQCyzgQ- .oQJ4ZJN3E6g- {
     background: rgba(20, 13, 18, 0.96) !important;
     border: 1px solid var(--bs-border-strong) !important;
     border-radius: var(--bs-radius-lg) !important;
+    color: var(--bs-fg) !important;
+    text-shadow: none !important;
     box-shadow: var(--bs-shadow-panel) !important;
+}
+
+html body #StoreTemplate a.EYF1OQwj3TE-.iXv7KYShgr4- {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    border-radius: var(--bs-radius-md) !important;
+    font-weight: 700 !important;
+}
+
+html body #StoreTemplate :is(.SZDk3YnqgsA-, .Z3KlM4Otpc8-),
+html body footer.TT1_g1XWXbbLgxOPIpczV {
+    background: transparent !important;
+    background-image: none !important;
+    border-top: 1px solid var(--bs-border) !important;
+}
+
+/* Shared React Store Price Widgets & Capsules (Wishlist, Calendar, Home, App) */
+html body #StoreTemplate .CapsuleBottomBar,
+html body #StoreTemplate .StoreSalePriceWidgetContainer,
+html body #StoreTemplate .K2UfkCIuEhY-,
+html body #StoreTemplate .f-0zARERCAw-,
+html body #StoreTemplate .sOfplIxZTL4- {
+    background: rgba(16, 10, 14, 0.92) !important;
+    background-image: none !important;
+    color: var(--bs-fg) !important;
+    font-family: var(--bs-font-mono) !important;
+}
+
+html body #StoreTemplate .StoreSaleDiscountBox,
+html body #StoreTemplate .K2UfkCIuEhY-:not(._-54SS2-Bx9o-) .gXsTTmkhkp8-,
+html body #StoreTemplate .KY4Cd9W1L6Q-,
+html body #StoreTemplate .rsMD9WnTopA-,
+html body #StoreTemplate .rsMD9WnTopA- .hPiY1A-1izA- {
+    background: var(--bs-ok) !important;
+    color: #0D1F14 !important;
+    font-family: var(--bs-font-mono) !important;
+    font-weight: 700 !important;
+}
+
+html body #StoreTemplate .K2UfkCIuEhY- .r9Xd1x4Y-Ig-,
+html body #StoreTemplate .r9Xd1x4Y-Ig- {
+    background: var(--bs-accent) !important;
+    color: var(--bs-on-accent) !important;
+    font-weight: 700 !important;
 }
 
 /* ==========================================================================
    Wishlist (/wishlist/) — exact hashed React containers
    ========================================================================== */
-html body #StoreTemplate .DFhzzTUhoEs- .QoJP0e0vzFA- {
+html body #StoreTemplate .DFhzzTUhoEs- .QoJP0e0vzFA-,
+html body #StoreTemplate ._7QIKO2z7kiQ- {
     background: rgba(18, 12, 16, 0.88) !important;
     border: 1px solid var(--bs-border-strong) !important;
     border-radius: var(--bs-radius-md) !important;
     color: var(--bs-fg) !important;
 }
 
-html body #StoreTemplate .DFhzzTUhoEs- .QoJP0e0vzFA-:focus {
+html body #StoreTemplate .DFhzzTUhoEs- .QoJP0e0vzFA-:focus,
+html body #StoreTemplate ._7QIKO2z7kiQ-:focus {
     border-color: var(--bs-accent-border) !important;
     box-shadow: 0 0 0 2px var(--bs-accent-soft) !important;
     outline: none !important;
 }
 
-html body #StoreTemplate .PzuczM6OUSY- {
+html body #StoreTemplate .PzuczM6OUSY-,
+html body #StoreTemplate .cDJOlrqyRq8- {
     background: rgba(24, 15, 21, 0.88) !important;
     background-image: none !important;
     border: 1px solid var(--bs-border) !important;
@@ -866,15 +985,26 @@ html body #StoreTemplate .PzuczM6OUSY- {
     color: var(--bs-fg) !important;
 }
 
-html body #StoreTemplate .PzuczM6OUSY-:hover {
+html body #StoreTemplate .PzuczM6OUSY-:hover,
+html body #StoreTemplate .cDJOlrqyRq8-:hover {
     background: rgba(36, 22, 31, 0.94) !important;
     border-color: var(--bs-accent-border) !important;
+}
+
+html body #StoreTemplate .TRWhWHbPvhU- {
+    border-inline-end-color: var(--bs-border) !important;
+}
+
+html body #StoreTemplate .NPn6COdfSNw- {
+    background: rgba(14, 9, 12, 0.75) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
 }
 
 html body #StoreTemplate .Vy3rNuKLunU- {
     background: rgba(24, 15, 21, 0.80) !important;
     border-color: var(--bs-border-strong) !important;
-    border-radius: var(--bs-radius-full) !important;
+    border-radius: var(--bs-radius-pill) !important;
 }
 
 html body #StoreTemplate .Vy3rNuKLunU-._8hEc07LCoLU- {
@@ -883,7 +1013,12 @@ html body #StoreTemplate .Vy3rNuKLunU-._8hEc07LCoLU- {
     color: var(--bs-accent-bright) !important;
 }
 
-/* Wishlist game row cards (.PE-3oq-yIvg-) */
+html body #StoreTemplate .EEBSJHM2XHw- {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: var(--bs-radius-pill) !important;
+}
+
+/* Wishlist game row cards (.PE-3oq-yIvg-) & drag handle */
 html body #StoreTemplate .PE-3oq-yIvg- {
     background: rgba(22, 14, 19, 0.88) !important;
     background-image: none !important;
@@ -902,9 +1037,19 @@ html body #StoreTemplate .PE-3oq-yIvg-._59yvzd7T13A- {
     background: rgba(18, 12, 16, 0.78) !important;
 }
 
+html body #StoreTemplate .PE-3oq-yIvg- ._0UzrbG3z3ug- {
+    background: rgba(255, 224, 236, 0.025) !important;
+    border-right: 1px solid var(--bs-border) !important;
+    font-family: var(--bs-font-mono) !important;
+}
+
 html body #StoreTemplate .PE-3oq-yIvg- ._9KYdPze1X3k- {
     border-radius: var(--bs-radius-md) !important;
     overflow: hidden !important;
+}
+
+html body #StoreTemplate .PE-3oq-yIvg- .I8vuMMV-osE- {
+    color: var(--bs-ink) !important;
 }
 
 html body #StoreTemplate .PE-3oq-yIvg- ._6QzykeEsckc- {
@@ -912,15 +1057,32 @@ html body #StoreTemplate .PE-3oq-yIvg- ._6QzykeEsckc- {
     border-radius: var(--bs-radius-md) !important;
 }
 
-/* Wishlist tags (.U3ndjc3qoW8-) */
+/* Wishlist review summaries, "In Library" badges & tags */
+html body #StoreTemplate ._0uIJq8Pia8Q-.ojEsJSejN5U-,
+html body #StoreTemplate .jZgodbCVsZk-.pcNbwAL-ARI- .bVsoJRSuCQI- {
+    color: var(--bs-accent-bright) !important;
+}
+
+html body #StoreTemplate ._0uIJq8Pia8Q-.ffvyer-fyXc- {
+    color: var(--bs-warn) !important;
+}
+
+html body #StoreTemplate :is(.kkZ9PsIE60o-, .O7UR3Sc3EmM-, .z4nYR-MCfbI-) {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    border-radius: var(--bs-radius-sm) !important;
+    font-weight: 700 !important;
+}
+
 html body #StoreTemplate .U3ndjc3qoW8- {
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid var(--bs-border) !important;
-    border-radius: var(--bs-radius-full) !important;
+    border-radius: var(--bs-radius-pill) !important;
     color: var(--bs-fg-muted) !important;
 }
 
-html body #StoreTemplate .U3ndjc3qoW8-:hover {
+html body #StoreTemplate .U3ndjc3qoW8-:hover,
+html body #StoreTemplate .U3ndjc3qoW8-.-bFWpSZUw-0- {
     background: var(--bs-accent-soft) !important;
     border-color: var(--bs-accent-border) !important;
     color: var(--bs-fg) !important;
@@ -929,28 +1091,33 @@ html body #StoreTemplate .U3ndjc3qoW8-:hover {
 html body #StoreTemplate .Cj7J5QHbL-0- {
     background: rgba(14, 9, 12, 0.82) !important;
     border-radius: var(--bs-radius-md) !important;
+    font-family: var(--bs-font-mono) !important;
 }
 
-/* Wishlist primary blue button ("Добавить в библиотеку") -> accent */
+/* Wishlist primary buttons ("Добавить в библиотеку" & "Добавить в корзину") -> accent */
 html body:has(> #StoreTemplate) .oS2hPC3gY6k-,
-html body #StoreTemplate .oS2hPC3gY6k- {
+html body #StoreTemplate .oS2hPC3gY6k-,
+html body #StoreTemplate .E4PXslhR-fI- > button {
     border-radius: var(--bs-radius-md) !important;
-    color: #0D090B !important;
+    color: var(--bs-on-accent) !important;
     text-shadow: none !important;
 }
 
 html body:has(> #StoreTemplate) .oS2hPC3gY6k- > span,
-html body #StoreTemplate .oS2hPC3gY6k- > span {
-    background: var(--bs-accent) !important;
-    background-image: none !important;
-    color: #0D090B !important;
+html body #StoreTemplate .oS2hPC3gY6k- > span,
+html body #StoreTemplate .E4PXslhR-fI- > button > span {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
     font-weight: 700 !important;
     border-radius: var(--bs-radius-md) !important;
+    box-shadow: 0 4px 14px var(--bs-accent-glow) !important;
 }
 
 html body:has(> #StoreTemplate) .oS2hPC3gY6k-:hover > span,
-html body #StoreTemplate .oS2hPC3gY6k-:hover > span {
-    background: var(--bs-accent-bright) !important;
+html body #StoreTemplate .oS2hPC3gY6k-:hover > span,
+html body #StoreTemplate .E4PXslhR-fI- > button:hover > span {
+    filter: brightness(1.06) !important;
+    box-shadow: 0 6px 20px var(--bs-accent-glow) !important;
 }
 
 /* ==========================================================================
@@ -959,6 +1126,12 @@ html body #StoreTemplate .oS2hPC3gY6k-:hover > span {
 html body #StoreTemplate .-eI1hK-YHzA- {
     background: transparent !important;
     background-image: none !important;
+}
+
+html body #StoreTemplate .-eI1hK-YHzA- h1,
+html body #StoreTemplate .-eI1hK-YHzA- h2,
+html body #StoreTemplate .-eI1hK-YHzA- > div:first-child > div:first-child {
+    font-family: var(--bs-font-display) !important;
 }
 
 html body #StoreTemplate .-eI1hK-YHzA- .ag682w7MuHY-,
@@ -976,6 +1149,10 @@ html body #StoreTemplate .zc6E7zYwMVQ- {
     overflow: hidden !important;
 }
 
+html body #StoreTemplate .zc6E7zYwMVQ-:has(img) {
+    animation: none !important;
+}
+
 html body #StoreTemplate .NCPaSb4YV1I- {
     background: rgba(22, 14, 19, 0.86) !important;
     border: 1px solid var(--bs-border) !important;
@@ -989,12 +1166,13 @@ html body #StoreTemplate .NCPaSb4YV1I-.JYobaVyh158- {
 
 html body #StoreTemplate .NCPaSb4YV1I- .TUgCewSfXl0- {
     background: rgba(14, 9, 12, 0.85) !important;
+    font-family: var(--bs-font-mono) !important;
 }
 
 html body #StoreTemplate .NCPaSb4YV1I-.JYobaVyh158- .TUgCewSfXl0-,
 html body #StoreTemplate .NCPaSb4YV1I- .I9hYgy79VM8- {
     background: var(--bs-accent) !important;
-    color: #0D090B !important;
+    color: var(--bs-on-accent) !important;
 }
 
 html body #StoreTemplate .tWdu3iqQbcE- {
@@ -1008,8 +1186,15 @@ html body #StoreTemplate .tWdu3iqQbcE- .XYegsy7Crd8- {
     background: transparent !important;
 }
 
+html body #StoreTemplate .tWdu3iqQbcE- :is(.vlV-ugrnJq4-, ._4t0KfdpWxTA-) {
+    background: rgba(255, 224, 236, 0.08) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
 /* ==========================================================================
-   Charts (/charts/) — exact hashed React containers
+   Charts (/charts/) — exact hashed React containers + Recharts online bars
    ========================================================================== */
 html body #StoreTemplate .WmPj-p5wegE-,
 html body #StoreTemplate .-IN79XL9SlI- {
@@ -1037,21 +1222,72 @@ html body #StoreTemplate .eyc4VnVmsCc- {
     border-radius: var(--bs-radius-lg) !important;
 }
 
-html body #StoreTemplate .tYHZXmg84-w- {
+/* Recolor Recharts blue online bars & curves on /charts/ to adaptive accent */
+html body #StoreTemplate .eyc4VnVmsCc- :is(.recharts-bar-rectangle, .recharts-bar-rectangles) :is(path, rect),
+html body #StoreTemplate .eyc4VnVmsCc- svg rect:not([fill="none"]) {
+    fill: var(--bs-accent) !important;
+}
+
+html body #StoreTemplate .eyc4VnVmsCc- .recharts-cartesian-grid-horizontal line {
+    stroke: rgba(255, 224, 236, 0.14) !important;
+}
+
+html body #StoreTemplate .UzY-DsdkE1I- {
+    font-family: var(--bs-font-mono) !important;
+    color: var(--bs-ink) !important;
+}
+
+html body #StoreTemplate :is(.tYHZXmg84-w-, ._62kVNiVLY3w-, .el7QUPDfjhg-) {
     color: var(--bs-accent-bright) !important;
 }
 
-html body #StoreTemplate .qYQ2UjV4jLQ-,
-html body #StoreTemplate .CYLNhM6Qimg-,
-html body #StoreTemplate .wMSM40DBIDM-,
-html body #StoreTemplate .tynMzW2BivY- {
+html body #StoreTemplate :is(.cytLeECkqYM-, .Z-BB3j2A9DE-) {
+    background-color: var(--bs-accent) !important;
+    color: var(--bs-on-accent) !important;
+}
+
+/* Top-1 Seller / Most Played cards & annual banners on /charts/ */
+html body #StoreTemplate .NBN-f1mBrso-,
+html body #StoreTemplate .Hm1VV1Ltxnc- a {
+    background: rgba(22, 14, 19, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+html body #StoreTemplate ._4IVE0bUT9m8- {
+    background-color: rgba(18, 12, 16, 0.92) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+html body #StoreTemplate ._4IVE0bUT9m8-:hover {
+    background-color: rgba(32, 20, 27, 0.96) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+html body #StoreTemplate .xjiY68vUbWQ- {
+    border-bottom-color: var(--bs-accent-border) !important;
+}
+
+html body #StoreTemplate .S0OGjWAy4Co- {
+    border-top-color: var(--bs-border) !important;
+}
+
+html body #StoreTemplate :is(._5qMqVivZRIU-, ._5qMqVivZRIU-.jzz37vDfajc-) {
+    background: linear-gradient(90deg, rgba(24, 15, 21, 0.95) 5%, rgba(44, 22, 34, 0.92) 55%, rgb(from var(--bs-accent) r g b / 0.35) 100%) !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+html body #StoreTemplate :is(.qYQ2UjV4jLQ-, .iduAFs4c2Ng-, .CYLNhM6Qimg-, .wMSM40DBIDM-, .tynMzW2BivY-) {
     background: rgba(22, 14, 19, 0.86) !important;
     background-image: none !important;
     border: 1px solid var(--bs-border) !important;
     border-radius: var(--bs-radius-md) !important;
 }
 
-html body #StoreTemplate .qYQ2UjV4jLQ-:hover {
+html body #StoreTemplate :is(.qYQ2UjV4jLQ-, .iduAFs4c2Ng-):hover {
     background: rgba(32, 20, 27, 0.94) !important;
     border-color: var(--bs-accent-border) !important;
 }
@@ -1077,7 +1313,7 @@ html body.v6.rewards .Ht7CUrf-u9Y- {
     opacity: 0.20 !important;
 }
 
-/* Points Shop left sticky sidebar (.d7He2hxHNDQ-) */
+/* Points Shop left sticky sidebar (.d7He2hxHNDQ-), search & sub-tabs */
 html body.v6.rewards .d7He2hxHNDQ- {
     background: rgba(20, 13, 18, 0.90) !important;
     background-image: none !important;
@@ -1091,9 +1327,26 @@ html body.v6.rewards .d7He2hxHNDQ- .g8SidT3etnQ- {
     border-top-color: var(--bs-border) !important;
 }
 
+html body.v6.rewards .M9tzsA3cAHE- {
+    background: rgba(12, 8, 11, 0.78) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+html body.v6.rewards ._0EVQlUK3Rxw- {
+    background-color: rgba(18, 12, 16, 0.90) !important;
+    border-bottom: 1px solid var(--bs-border) !important;
+}
+
 /* Sidebar category headings (ИЗБРАННОЕ, ИНТЕРФЕЙС, ПРОФИЛЬ, ЧАТ) */
-html body.v6.rewards .iC89KZRmD3g- {
+html body.v6.rewards :is(.iC89KZRmD3g-, .lEdKUVL-gVA-, .e7-u3yNTyt0-, .UQSnPv-1FwI-, .QUFx0RuDIhY-) {
     color: var(--bs-accent-bright) !important;
+}
+
+html body.v6.rewards .ILW1Fe0JlGk- path,
+html body.v6.rewards .f1AqH1bh9Ws- {
+    fill: var(--bs-accent-bright) !important;
 }
 
 html body.v6.rewards .FiYqYZBSUy8-:hover {
@@ -1106,10 +1359,8 @@ html body.v6.rewards .FiYqYZBSUy8-.sas-eCiyqL4- {
     font-weight: 600 !important;
 }
 
-/* Seasonal Sale banner & section containers (.zUSOplRwSbY-, .j498-YNwhz0-, .UKNN-VSVN60-) */
-html body.v6.rewards .zUSOplRwSbY-,
-html body.v6.rewards .j498-YNwhz0-,
-html body.v6.rewards .UKNN-VSVN60- {
+/* Seasonal Sale banner & section containers (.zUSOplRwSbY-, .j498-YNwhz0-, .UKNN-VSVN60-, ._4rBjXxLytiE-, .MXMTpEO1WOQ-) */
+html body.v6.rewards :is(.zUSOplRwSbY-, .j498-YNwhz0-, .UKNN-VSVN60-, ._4rBjXxLytiE-, .MXMTpEO1WOQ-, .wLw-2bFyZoo-) {
     background: rgba(22, 14, 19, 0.90) !important;
     background-image: none !important;
     border: 1px solid var(--bs-border) !important;
@@ -1117,10 +1368,8 @@ html body.v6.rewards .UKNN-VSVN60- {
     box-shadow: var(--bs-shadow-panel) !important;
 }
 
-/* Points Shop item cards & bundle cards */
-html body.v6.rewards .YVX5aLJY7O8-,
-html body.v6.rewards .cL3tfa-JDBE-,
-html body.v6.rewards .D8D5fq7YDxI- {
+/* Points Shop item cards, bundle cards & selected preview rings */
+html body.v6.rewards :is(.YVX5aLJY7O8-, .cL3tfa-JDBE-, .D8D5fq7YDxI-) {
     background: rgba(24, 15, 21, 0.88) !important;
     background-image: none !important;
     border: 1px solid var(--bs-border) !important;
@@ -1129,36 +1378,29 @@ html body.v6.rewards .D8D5fq7YDxI- {
     transition: border-color 150ms ease, transform 150ms ease;
 }
 
-html body.v6.rewards .YVX5aLJY7O8-:hover,
-html body.v6.rewards .cL3tfa-JDBE-:hover,
-html body.v6.rewards .D8D5fq7YDxI-:hover {
+html body.v6.rewards :is(.YVX5aLJY7O8-, .cL3tfa-JDBE-, .D8D5fq7YDxI-):hover,
+html body.v6.rewards .uNqU81HDZJ0- {
     border-color: var(--bs-accent-border) !important;
 }
 
-html body.v6.rewards .vKsyY3A5G7E-,
-html body.v6.rewards .xsaI2OSfN2I-,
-html body.v6.rewards .RZcyxDkbcR8-,
-html body.v6.rewards .E0i2crjegSw-,
-html body.v6.rewards .t9waEnxs-OM-,
-html body.v6.rewards .oj0r-ZxcYrM-,
-html body.v6.rewards .K51Gyhb9Sks-,
-html body.v6.rewards ._8D0pAJuBkP8-,
-html body.v6.rewards ._8742080dmH0-,
-html body.v6.rewards ._7-cCKHIoDvI-,
-html body.v6.rewards .HUGDjnrH1Co-,
-html body.v6.rewards .URqvrbsl-ME-,
-html body.v6.rewards .ee0hoEq5Qak- {
+html body.v6.rewards :is(._412b5kWi3yQ-, .dvvggF7L08Y-, .yEbVhDS-mQE-, .PJq3YIv8jKo-, .KArjCse3bfw-) {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    border-radius: var(--bs-radius-md) !important;
+    font-weight: 700 !important;
+}
+
+html body.v6.rewards :is(.vKsyY3A5G7E-, .xsaI2OSfN2I-, .RZcyxDkbcR8-, .E0i2crjegSw-, .t9waEnxs-OM-, .oj0r-ZxcYrM-, .K51Gyhb9Sks-, ._8D0pAJuBkP8-, ._8742080dmH0-, ._7-cCKHIoDvI-, .HUGDjnrH1Co-, .URqvrbsl-ME-, .ee0hoEq5Qak-) {
     background-color: rgba(16, 10, 14, 0.92) !important;
     background-image: none !important;
 }
 
-html body.v6.rewards ._6psFyKVNQmw-,
-html body.v6.rewards .w6UtE24wq8w- {
+html body.v6.rewards :is(._6psFyKVNQmw-, .w6UtE24wq8w-) {
     background: linear-gradient(144deg, transparent 55%, var(--bs-accent-soft) 100%) !important;
 }
 
 /* "Посмотреть все" & "Зачем нужны очки" buttons */
-html body.v6.rewards :is(.s9COg8j-tqc-, .AqGaS--D2n0-, .bEVd7Wx0Jzw-, .Kd-PfIlckSg-, .raV2qb7TQDU-, .REqVZcRrVC0-, .XDod8gvy6JQ-, .BXWWPQT2uiE-, .ZfMfCx17FW8-, .kOCvfOWdrec-) {
+html body.v6.rewards :is(.s9COg8j-tqc-, .AqGaS--D2n0-, .bEVd7Wx0Jzw-, .Kd-PfIlckSg-, .raV2qb7TQDU-, .REqVZcRrVC0-, .XDod8gvy6JQ-, .BXWWPQT2uiE-, .ZfMfCx17FW8-, .kOCvfOWdrec-, .oXKG6atwVjo-) {
     background-color: rgba(255, 255, 255, 0.07) !important;
     border: 1px solid var(--bs-border) !important;
     border-radius: var(--bs-radius-md) !important;
@@ -1171,8 +1413,7 @@ html body.v6.rewards ._7JSvJmQTuhw- {
     background: var(--bs-accent-soft) !important;
 }
 
-html body.v6.rewards .T5b2NUonuC8-,
-html body.v6.rewards .Q7z0VMP-i2w- {
+html body.v6.rewards :is(.T5b2NUonuC8-, .Q7z0VMP-i2w-) {
     background: linear-gradient(130deg, var(--bs-fg), var(--bs-accent-bright)) !important;
     -webkit-background-clip: text !important;
     background-clip: text !important;
@@ -1180,7 +1421,7 @@ html body.v6.rewards .Q7z0VMP-i2w- {
 }
 
 /* ==========================================================================
-   News Hub (/news/ — exact hashed React containers)
+   News Hub (/news/ — BOTH live Dec 2026 11-char Vite hashes AND legacy hashes)
    ========================================================================== */
 html body.events_hub,
 html body.events_hub #application_root,
@@ -1192,18 +1433,22 @@ html body.events_hub #application_root,
     background-attachment: fixed !important;
 }
 
-/* Clear News Hub opaque dark-blue root & section columns */
-html ._1e3WbBz7-mqMKmK8HnpzFF,
+/* Clear News Hub opaque dark-blue root & section columns (Dec 2026: .QiZCPwhEAvE-, .yDJ1-6CIoOA-, .xE9Dp6pmE08-, .SqY7DmeCIqo-) */
+html :is(.QiZCPwhEAvE-, ._1e3WbBz7-mqMKmK8HnpzFF),
+html .QiZCPwhEAvE- .yDJ1-6CIoOA-,
+html .QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- :is(.xE9Dp6pmE08-, .SqY7DmeCIqo-, .DhR43YJ9-wc-),
 html ._1e3WbBz7-mqMKmK8HnpzFF ._18npkDI3gKg9S7EeTFOj-2,
-html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._3FpvGiwJqnukNOcrsKd_sN,
-html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._3FpvGiwJqnukNOcrsKd_sN._1U2BW9tpHKOVi_TG0XvjT {
+html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._3FpvGiwJqnukNOcrsKd_sN {
     background: transparent !important;
+    background-color: transparent !important;
     background-image: none !important;
 }
 
-/* News Hub left sidebar (._15YLDKm80opUF5Tivo7UK-) */
+/* News Hub left sidebar (Dec 2026: ._1-sUXu7fTvU-, .-f7tZTEw688-, .hZ0IRZS-U9c-) */
+html :is(._1-sUXu7fTvU-, .-f7tZTEw688-, .hZ0IRZS-U9c-),
 html ._1e3WbBz7-mqMKmK8HnpzFF ._15YLDKm80opUF5Tivo7UK- {
     background: rgba(18, 12, 16, 0.92) !important;
+    background-color: rgba(18, 12, 16, 0.92) !important;
     background-image: none !important;
     border-right: 1px solid var(--bs-border) !important;
     backdrop-filter: blur(12px) !important;
@@ -1213,25 +1458,55 @@ html ._15YLDKm80opUF5Tivo7UK- ._1ZO60tnVO9UhZWFk1zLM4r svg path {
     fill: var(--bs-accent) !important;
 }
 
-/* Active menu item ("НОВОСТИ") -> accent instead of bright cyan */
-html ._3U5MYaJE0i8UYZ_pUzyNk7 ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio,
-html ._3U5MYaJE0i8UYZ_pUzyNk7 a:hover ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio {
+/* News Hub left menu items & active item ("НОВОСТИ", Dec 2026: .FR7ZKI-8vps- ._0sA1Zp8H8XE-.-lh-rCi0CMA-) */
+html .FR7ZKI-8vps- ._0sA1Zp8H8XE- {
+    background: rgba(255, 224, 236, 0.03) !important;
+    background-image: none !important;
+    border-radius: var(--bs-radius-md) !important;
+    margin-inline-end: 10px !important;
+    transition: background-color 150ms ease !important;
+}
+
+html .FR7ZKI-8vps- ._0sA1Zp8H8XE-:hover {
+    background: rgba(255, 224, 236, 0.08) !important;
+    background-image: none !important;
+}
+
+html .FR7ZKI-8vps- ._0sA1Zp8H8XE-.-lh-rCi0CMA-,
+html .FR7ZKI-8vps- ._0sA1Zp8H8XE-.-lh-rCi0CMA-:hover,
+html ._3U5MYaJE0i8UYZ_pUzyNk7 ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio {
     background: var(--bs-accent-soft) !important;
     background-image: none !important;
     border-color: transparent !important;
+    border-inline-end: 3px solid var(--bs-accent) !important;
     box-shadow: inset 3px 0 0 var(--bs-accent) !important;
 }
 
+html .FR7ZKI-8vps- ._0sA1Zp8H8XE-.-lh-rCi0CMA- :is(._9SxOFYZ-a9I-, .LURVMdGd1ko-),
+html .hZ0IRZS-U9c- .Xu2D-jOAvXU- .FfLcl-LcD3M-.OH3M5fhybLw-,
 html ._3U5MYaJE0i8UYZ_pUzyNk7 ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio :is(._11O61s8Pr7CrLbKxzm9VMK, ._3_CIMpiaZYsgSD9rEIImZh) {
     color: var(--bs-accent-bright) !important;
+    border-bottom-color: var(--bs-accent) !important;
 }
 
+html .FR7ZKI-8vps- ._0sA1Zp8H8XE- .rtSzZU-QRcY-,
 html ._3U5MYaJE0i8UYZ_pUzyNk7 ._1n4vpyqKJYF8lc1kW9fr8- ._1HQl8PnDDWs3V4bob4bBNk {
     background: var(--bs-accent-soft) !important;
     color: var(--bs-accent-bright) !important;
-    border-radius: var(--bs-radius-full) !important;
+    border-radius: var(--bs-radius-pill) !important;
+    font-family: var(--bs-font-mono) !important;
 }
 
+/* News Hub search input & "ОПЦИИ И ФИЛЬТРЫ" button (Dec 2026: .aNHqqAqPfAg-) */
+html ._1-sUXu7fTvU- input,
+html ._1-sUXu7fTvU- .DialogInput {
+    background: rgba(12, 8, 11, 0.78) !important;
+    border: 1px solid var(--bs-border-strong) !important;
+    border-radius: var(--bs-radius-md) !important;
+    color: var(--bs-fg) !important;
+}
+
+html ._1-sUXu7fTvU- ._1JOM9TMmvIE- :is(.aNHqqAqPfAg-, .S1RrUvN-5Ow-, .CJP1VU5BCsw-),
 html ._15YLDKm80opUF5Tivo7UK- ._1nf0vlWuKk9Qn7ncHC5uhq ._1zyVyzldzUj085oNa8Y0r1 {
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid var(--bs-border) !important;
@@ -1239,20 +1514,36 @@ html ._15YLDKm80opUF5Tivo7UK- ._1nf0vlWuKk9Qn7ncHC5uhq ._1zyVyzldzUj085oNa8Y0r1 
     color: var(--bs-fg) !important;
 }
 
-/* Sticky section headers ("СКОРО", "СЕГОДНЯ") */
+html ._1-sUXu7fTvU- ._1JOM9TMmvIE- .aNHqqAqPfAg-:hover {
+    background: var(--bs-accent-soft) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+/* Sticky section headers ("СКОРО", "СЕГОДНЯ", Dec 2026: .gPGNIeRVWCQ-.MaaVjvZivZw-) */
+html .QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .gPGNIeRVWCQ-.MaaVjvZivZw-,
 html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._398u23KF15gxmeH741ZSyL._3j2deAP85R6gftsIWiHe7n {
-    background: linear-gradient(180deg, rgba(16, 10, 14, 0.92) 0%, rgba(16, 10, 14, 0.72) 75%, transparent 100%) !important;
+    background: linear-gradient(180deg, rgba(16, 10, 14, 0.94) 0%, rgba(16, 10, 14, 0.76) 75%, transparent 100%) !important;
+    font-family: var(--bs-font-display) !important;
 }
 
-html ._1e3WbBz7-mqMKmK8HnpzFF ._3yqpPRFLwr6ETVDgLGT37s .r3Dia2Yw2X-goqFn-_UPT ._398u23KF15gxmeH741ZSyL._3j2deAP85R6gftsIWiHe7n .bcTEUtZM5us_nPhh-83J9 {
-    border-top-color: var(--bs-border) !important;
+/* Grouped multi-event game cluster card in News Hub (e.g. "War Thunder": ._0az7EQ9Oqik-) */
+html .QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .TE8-IBbD3VQ- ._0az7EQ9Oqik-,
+html ._0az7EQ9Oqik- {
+    background: rgba(20, 13, 18, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-xl) !important;
+    padding: 16px !important;
+    box-shadow: var(--bs-shadow-panel) !important;
 }
 
-/* News Hub event cards (._1E3Anhs34BXsWWWqH4RNPL ._3xvUZtQ1j-pu-l2xy-lFAq) */
+/* News Hub event cards (Dec 2026: .JTFHmASEfjQ- .bOEXfqM27eQ- + legacy ._3xvUZtQ1j-pu-l2xy-lFAq) */
+html .JTFHmASEfjQ- .bOEXfqM27eQ-,
+html .HorizontalTileCtn .JTFHmASEfjQ- .bOEXfqM27eQ-,
+html .EventTileCarouselCtn .JTFHmASEfjQ- .bOEXfqM27eQ-,
 html ._1E3Anhs34BXsWWWqH4RNPL ._3xvUZtQ1j-pu-l2xy-lFAq,
-html .HorizontalTileCtn ._1E3Anhs34BXsWWWqH4RNPL ._3xvUZtQ1j-pu-l2xy-lFAq,
-html .HorizontalTileCtn ._1E3Anhs34BXsWWWqH4RNPL:not(:last-child) ._3xvUZtQ1j-pu-l2xy-lFAq {
-    background: rgba(22, 14, 19, 0.88) !important;
+html .HorizontalTileCtn ._1E3Anhs34BXsWWWqH4RNPL ._3xvUZtQ1j-pu-l2xy-lFAq {
+    background: rgba(22, 14, 19, 0.90) !important;
     background-image: none !important;
     border: 1px solid var(--bs-border) !important;
     border-radius: var(--bs-radius-lg) !important;
@@ -1261,20 +1552,207 @@ html .HorizontalTileCtn ._1E3Anhs34BXsWWWqH4RNPL:not(:last-child) ._3xvUZtQ1j-pu
     transition: border-color 150ms ease, background-color 150ms ease;
 }
 
+html .JTFHmASEfjQ- .bOEXfqM27eQ-:hover,
+html .JTFHmASEfjQ- a:hover .bOEXfqM27eQ-,
 html ._1E3Anhs34BXsWWWqH4RNPL._1E3Anhs34BXsWWWqH4RNPL a:hover ._3xvUZtQ1j-pu-l2xy-lFAq._3xvUZtQ1j-pu-l2xy-lFAq {
-    background: rgba(32, 20, 27, 0.94) !important;
+    background: rgba(32, 20, 27, 0.95) !important;
+    background-image: none !important;
     border-color: var(--bs-accent-border) !important;
 }
 
-/* News Hub upcoming dates & notification bells -> accent */
+/* News Hub upcoming dates, active "СЕЙЧАС" badge & notification bells */
+html .JTFHmASEfjQ- :is(.fTNya0ypDaA-, .EQ3XQ1YOQmQ-),
 html ._1E3Anhs34BXsWWWqH4RNPL .sUBHF-Qdb_RUPYOBkgO1a ._2xdhMrjKEposPfgPK9UPe- {
     color: var(--bs-accent-bright) !important;
 }
 
+html .JTFHmASEfjQ- .b6-KxfcdLaA- {
+    background-color: var(--bs-ok) !important;
+    color: #0D1F14 !important;
+    border-radius: var(--bs-radius-pill) !important;
+    font-weight: 700 !important;
+}
+
+html .UCkcvdDZh9k- {
+    background: var(--bs-accent-soft) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    border-radius: var(--bs-radius-md) !important;
+}
+
+html .JTFHmASEfjQ- :is(.RemindMeWidget, [class*="Remind"]) :is(svg, svg *),
 html ._1E3Anhs34BXsWWWqH4RNPL .RemindMeWidget :is(svg, svg *) {
     fill: var(--bs-accent-bright) !important;
 }
 
-html ._1e3WbBz7-mqMKmK8HnpzFF .HorizontalTileCtn > .Panel {
+/* News Hub Curators block & Opened News Article Reader Modal */
+html :is(.SWQ4gmR-Kcs-, .izaCQUJJRYU-, ._4O47-h0zJ1s-) {
+    background: rgba(22, 14, 19, 0.90) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    border-radius: var(--bs-radius-xl) !important;
+}
+
+html :is(.W4Cf-yWZmwE-, .W4Cf-yWZmwE-.YR97JENDzFc-, ._63S-hd0G758-, ._7wtqpIaQJlI-, .-CiPbviVzto-) {
+    background: linear-gradient(135deg, rgba(38, 20, 31, 0.95), rgba(18, 12, 16, 0.96)) !important;
+    border-top-color: var(--bs-accent) !important;
+}
+
+html :is(.cBczMPbKVNc-, .cBczMPbKVNc-.Ce6HADXjfYY-, .cBczMPbKVNc-.FKdc-Mq4TFQ-, .TGoEUZkVmh8-) {
+    background: rgba(18, 12, 16, 0.94) !important;
+    background-image: none !important;
+    border-color: var(--bs-border) !important;
+}
+
+html .HorizontalTileCtn > .Panel {
     gap: 12px !important;
+}
+
+/* ==========================================================================
+   8. Store Home React Modules, Dialogs, Checkout, Market, Forums & Notifications
+   ========================================================================== */
+
+/* Store Home React Discounts & Personal Calendar Preview */
+html body.v6 #module_discounts_and_events :is(.cV6I71ujCms-, .dkW-v-f4lTw- .cQ79XIQ7w-Y-) {
+    background: rgba(18, 12, 16, 0.92) !important;
+}
+
+html body.v6 #module_discounts_and_events :is(.UcrgejVf5aA-, .jxYpM-g5fRs-),
+html body.v6 .personal_calendar_ctn .x8jWPgfdVoI- {
+    background: linear-gradient(135deg, var(--bs-accent), var(--bs-accent-bright)) !important;
+    color: var(--bs-on-accent) !important;
+    border-radius: var(--bs-radius-pill) !important;
+}
+
+html body.v6 .personal_calendar_ctn .maxz19gKOQc- {
+    background: rgba(22, 14, 19, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+html body.v6 .personal_calendar_ctn .maxz19gKOQc-._8XPG-IbvHHs- {
+    border-color: var(--bs-accent-border) !important;
+    background: rgba(32, 19, 27, 0.94) !important;
+}
+
+/* Shared React Store / Cart Dialogs ("Added to your cart!" & Modal dialogs) */
+html :is(._DialogLayout, .DialogContentTransition, .USDyb53meAE-, .G1P1ZyqJjf8-, .nlTg10o51PM-),
+html body.v6 dialog._1mPKxUDAZ01x-i7612JIsL ._79d7mzfWutbJb1DCbh1Du {
+    background: rgba(20, 13, 18, 0.96) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-accent-border) !important;
+    border-radius: var(--bs-radius-xl) !important;
+    color: var(--bs-fg) !important;
+}
+
+html .ModalPosition_TopBar,
+html ._84yL92kXlzo-,
+html body.v6 dialog._1mPKxUDAZ01x-i7612JIsL ._79d7mzfWutbJb1DCbh1Du::before {
+    background: linear-gradient(90deg, var(--bs-accent), var(--bs-accent-alt)) !important;
+}
+
+/* Checkout pages (checkout.steampowered.com) */
+html body.v6.checkout .page_header_ctn {
+    background: transparent !important;
+}
+
+html body.v6.checkout :is(.payment_info_form_area, .purchase_summary_area, .receipt_body, .checkout_review_cart_item, .checkout_content.confirm, .checkout_steam_rewards_banner) {
+    background: rgba(22, 14, 19, 0.90) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+/* Community Market (/market/), Forums (/discussions/), Inventory (/inventory/) */
+#BG_top,
+.market_header_bg,
+#market_BuyOrderDialog .newmodal_content_border {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+.market_listing_table_header,
+.market_commodity_orders_block,
+.market_RecentListingRow,
+#myListings .market_content_block,
+.forum_op,
+.forum_topic,
+.rightbox,
+.topic_hover_data,
+.inventory_page_right,
+#iteminfo0,
+#iteminfo1 {
+    background: rgba(22, 14, 19, 0.88) !important;
+    background-image: none !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+.forum_topic:hover,
+.market_listing_row:hover {
+    background: rgba(32, 20, 27, 0.94) !important;
+    border-color: var(--bs-accent-border) !important;
+}
+
+/* Community Notifications (/notifications) & Profile Editor (/edit/) */
+html body :is(.QFW0BtI4l77AFmv1xLAkx, ._1uSw_aqus0W7yb3vT9_-22),
+html body.profile_edit_page :is(._20EDLy9ziFgZhS3jI4b1FG, ._1UoAvYFtO-OEv3DMwZCL8A) {
+    background: rgba(22, 14, 19, 0.88) !important;
+    border: 1px solid var(--bs-border) !important;
+    border-radius: var(--bs-radius-lg) !important;
+}
+
+html body .QFW0BtI4l77AFmv1xLAkx:hover,
+html body .QFW0BtI4l77AFmv1xLAkx._1B1XTNsfuwOaDPAkkr8M42 {
+    border-color: var(--bs-accent-border) !important;
+    background: rgba(32, 20, 27, 0.94) !important;
+}
+
+html body.profile_edit_page ._2kqKZFxhF8XvzaoAekjV7m ._33Kl16vpskBOQpwINGA8ah a._3rtIpqfC_9VWz4DRSTPach._3H7Awq1oAhxrdDo3ANR4mu {
+    background: var(--bs-accent-soft) !important;
+    box-shadow: inset 3px 0 0 var(--bs-accent) !important;
+    color: var(--bs-accent-bright) !important;
+}
+
+/* Web header wallet balance snow + blur spoiler (when global web header is visible) */
+@keyframes bs-web-wallet-snow {
+    from { background-position: 0px 0px; }
+    to   { background-position: 44px 22px; }
+}
+
+#header_wallet_balance {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 1px 7px !important;
+    border-radius: var(--bs-radius-pill) !important;
+    font-family: var(--bs-font-mono) !important;
+    overflow: hidden !important;
+    color: transparent !important;
+    text-shadow: 0 0 6px rgba(255, 242, 247, 0.85), 0 0 10px var(--bs-accent-glow) !important;
+    transition: color 200ms ease, text-shadow 200ms ease !important;
+}
+
+#header_wallet_balance::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cg fill='%23FFF5FA'%3E%3Ccircle cx='4' cy='5' r='0.95' opacity='0.9'/%3E%3Ccircle cx='12' cy='15' r='0.75' opacity='0.7'/%3E%3Ccircle cx='19' cy='4' r='1.1' opacity='0.95'/%3E%3Ccircle cx='26' cy='12' r='0.8' opacity='0.75'/%3E%3Ccircle cx='33' cy='6' r='1.0' opacity='0.85'/%3E%3Ccircle cx='40' cy='17' r='0.9' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 44px 22px;
+    opacity: 0.9;
+    animation: bs-web-wallet-snow 3s linear infinite;
+    transition: opacity 200ms ease;
+}
+
+#header_wallet_balance:hover,
+#header_wallet_ctn:hover #header_wallet_balance {
+    color: var(--bs-accent-bright) !important;
+    text-shadow: none !important;
+}
+
+#header_wallet_balance:hover::after,
+#header_wallet_ctn:hover #header_wallet_balance::after {
+    opacity: 0 !important;
 }

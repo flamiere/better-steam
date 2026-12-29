@@ -56,3 +56,43 @@ html .contextMenu .contextMenuSeparator {
     background: var(--bs-border) !important;
     margin: 4px 6px !important;
 }
+
+/* Snow + blur privacy spoiler on Wallet Balance inside the Account dropdown menu until hovered */
+@keyframes bs-popup-snow {
+    from { background-position: 0px 0px; }
+    to   { background-position: 44px 22px; }
+}
+
+html :is(.AccountMenuPopup, .FmcppMZdOcg-) :is(.LogoutButton, .D2uFEpx2-Y4-) :is(.WalletBalance, ._36OzmTZ5Kwo-) {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0 5px !important;
+    border-radius: var(--bs-radius-pill) !important;
+    font-family: var(--bs-font-mono) !important;
+    overflow: hidden !important;
+    color: transparent !important;
+    text-shadow: 0 0 6px rgba(255, 242, 247, 0.85), 0 0 10px var(--bs-accent-glow) !important;
+    transition: color 200ms ease, text-shadow 200ms ease !important;
+}
+
+html :is(.AccountMenuPopup, .FmcppMZdOcg-) :is(.LogoutButton, .D2uFEpx2-Y4-) :is(.WalletBalance, ._36OzmTZ5Kwo-)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cg fill='%23FFF5FA'%3E%3Ccircle cx='4' cy='5' r='0.95' opacity='0.9'/%3E%3Ccircle cx='12' cy='15' r='0.75' opacity='0.7'/%3E%3Ccircle cx='19' cy='4' r='1.1' opacity='0.95'/%3E%3Ccircle cx='26' cy='12' r='0.8' opacity='0.75'/%3E%3Ccircle cx='33' cy='6' r='1.0' opacity='0.85'/%3E%3Ccircle cx='40' cy='17' r='0.9' opacity='0.8'/%3E%3Ccircle cx='15' cy='10' r='0.85' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 44px 22px;
+    opacity: 0.9;
+    animation: bs-popup-snow 3s linear infinite;
+    transition: opacity 200ms ease;
+}
+
+html :is(.AccountMenuPopup, .FmcppMZdOcg-) .contextMenuItem:is(:hover, :focus-visible) :is(.WalletBalance, ._36OzmTZ5Kwo-) {
+    color: var(--bs-accent-bright) !important;
+    text-shadow: none !important;
+}
+
+html :is(.AccountMenuPopup, .FmcppMZdOcg-) .contextMenuItem:is(:hover, :focus-visible) :is(.WalletBalance, ._36OzmTZ5Kwo-)::after {
+    opacity: 0 !important;
+}

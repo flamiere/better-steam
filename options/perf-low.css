@@ -9,6 +9,8 @@
     backdrop-filter: none !important;
 }
 
-html .Draggable.HoversEnabled .LibraryItemBox::before {
+html .Draggable.HoversEnabled .LibraryItemBox::before,
+html :is(.WalletBalance, ._36OzmTZ5Kwo-)::before,
+html :is(.WalletBalance, ._36OzmTZ5Kwo-)::after {
     animation: none !important;
 }
